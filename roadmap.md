@@ -26,3 +26,4 @@
 - [x] Lengkapi MOU GGS dengan pasal tambahan (hak & kewajiban, kerahasiaan & alat, pengakhiran, perselisihan) tanpa nominal baru.
 - [x] Teks isi MOU rata kanan-kiri.
 - [x] Logo di kepala MOU presisi di dalam pita, tidak melewati batas.
+- [x] Buat PDF A4 lembar pembagian hasil GGS (isi nama, layanan, persen, dapatnya) dengan header/footer MOU.
