@@ -39,10 +39,116 @@ export const STAMP_SLOTS = Array.from({ length: GGS_LOYALTY_STAMP.stampCount }, 
   };
 });
 
+/* ============ Long strip of paper with 10 round stamps ============ */
+
+export type StampStripVariant = 'plain' | 'banded';
+
+export const STAMP_STRIP = {
+  count: 10,
+  diameterMm: 45,
+  gapMm: 3,
+  marginMm: 5,
+  bandMm: 25,
+  exportDpi: 300,
+} as const;
+
+/** 5 + 10×45 + 9×3 + 5 = 487 mm */
+export const STRIP_LENGTH_MM =
+  STAMP_STRIP.marginMm * 2 +
+  STAMP_STRIP.count * STAMP_STRIP.diameterMm +
+  (STAMP_STRIP.count - 1) * STAMP_STRIP.gapMm;
+
+/** 5 + 45 + 5 = 55 mm */
+export const STRIP_HEIGHT_PLAIN_MM = STAMP_STRIP.diameterMm + STAMP_STRIP.marginMm * 2;
+
+/** 25 + 5 + 45 + 5 = 80 mm */
+export const STRIP_HEIGHT_BANDED_MM = STRIP_HEIGHT_PLAIN_MM + STAMP_STRIP.bandMm;
+
+export const STAMP_STRIP_SIZES: Record<StampStripVariant, { widthMm: number; heightMm: number }> = {
+  plain: { widthMm: STRIP_LENGTH_MM, heightMm: STRIP_HEIGHT_PLAIN_MM },
+  banded: { widthMm: STRIP_LENGTH_MM, heightMm: STRIP_HEIGHT_BANDED_MM },
+};
+
+export function stripExportPx(variant: StampStripVariant) {
+  const { widthMm, heightMm } = STAMP_STRIP_SIZES[variant];
+  const toPx = (mm: number) => Math.round((mm / 25.4) * STAMP_STRIP.exportDpi);
+  return { width: toPx(widthMm), height: toPx(heightMm) };
+}
+
+/** x centre of every round stamp on the strip, measured in mm from the left paper edge. */
+export const STAMP_STRIP_CELLS = Array.from({ length: STAMP_STRIP.count }, (_, i) => ({
+  number: i + 1,
+  offsetX: STAMP_STRIP.marginMm + STAMP_STRIP.diameterMm / 2 + i * (STAMP_STRIP.diameterMm + STAMP_STRIP.gapMm),
+  isReward: i + 1 === STAMP_STRIP.count,
+}));
+
+/** y centre of the round stamps for a given strip variant, in mm from the top paper edge. */
+export function stripStampCenterY(variant: StampStripVariant) {
+  return variant === 'banded'
+    ? STAMP_STRIP.bandMm + STAMP_STRIP.marginMm + STAMP_STRIP.diameterMm / 2
+    : STRIP_HEIGHT_PLAIN_MM / 2;
+}
+
+const escapeXml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * Builds a print-ready vector SVG of the long strip of paper carrying ten Ø 45 mm
+ * round stamps in one row. 1 SVG unit = 1 mm, so width/height carry real millimetres.
+ */
+export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 'plain'): string {
+  const { widthMm, heightMm } = STAMP_STRIP_SIZES[variant];
+  const cy = stripStampCenterY(variant);
+  const rightEdge = widthMm - STAMP_STRIP.marginMm;
+
+  const cutMarks = STAMP_STRIP_CELLS.slice(0, -1)
+    .map((cell) => {
+      const x = cell.offsetX + STAMP_STRIP.diameterMm / 2 + STAMP_STRIP.gapMm / 2;
+      return `<line x1="${x}" y1="2" x2="${x}" y2="${heightMm - 2}" stroke="${inkHex}" stroke-width="0.25" stroke-opacity="0.4" stroke-dasharray="1.6 1.6"/>`;
+    })
+    .join('\n  ');
+
+  const cells = STAMP_STRIP_CELLS.map((cell) => {
+    const id = `ggss${cell.number}`;
+    const bottomText = cell.isReward
+      ? 'GRATIS CREAMBATH • CUKUR'
+      : 'KUNJUNGAN';
+    return `<g transform="translate(${cell.offsetX} ${cy})">
+    <circle cx="0" cy="0" r="21.4" fill="none" stroke="${inkHex}" stroke-width="${cell.isReward ? 2.6 : 0.9}"/>
+    <circle cx="0" cy="0" r="19.4" fill="none" stroke="${inkHex}" stroke-width="0.3" stroke-dasharray="1.1 1.1"/>
+    <path id="${id}-top" d="M -16.6,0 A 16.6,16.6 0 1,1 16.6,0" fill="none"/>
+    <path id="${id}-bot" d="M -17.4,0 A 17.4,17.4 0 0,0 17.4,0" fill="none"/>
+    <text font-family="'DM Sans', Arial, sans-serif" font-size="2.25" font-weight="800" letter-spacing="0.22" fill="${inkHex}">
+      <textPath href="#${id}-top" startOffset="50%" text-anchor="middle">★ ${escapeXml(GGS_LOYALTY_STAMP.brand)} ★</textPath>
+    </text>
+    <text font-family="'DM Sans', Arial, sans-serif" font-size="2" font-weight="700" letter-spacing="0.18" fill="${inkHex}">
+      <textPath href="#${id}-bot" startOffset="50%" text-anchor="middle">${escapeXml(bottomText)}</textPath>
+    </text>
+    <text x="0" y="0.8" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans', Arial, sans-serif" font-size="10" font-weight="800" fill="${inkHex}">${cell.number}</text>
+  </g>`;
+  }).join('\n  ');
+
+  const band =
+    variant === 'banded'
+      ? `<text x="${STAMP_STRIP.marginMm}" y="11.5" font-family="'DM Sans', Arial, sans-serif" font-size="6" font-weight="800" letter-spacing="0.45" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.brand)}</text>
+  <text x="${STAMP_STRIP.marginMm}" y="18.5" font-family="'DM Sans', Arial, sans-serif" font-size="3.2" font-weight="700" letter-spacing="0.75" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.subtitle)}</text>
+  <text x="${rightEdge}" y="8.5" text-anchor="end" font-family="'DM Sans', Arial, sans-serif" font-size="3.2" font-weight="800" letter-spacing="0.8" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.rewardLead)}</text>
+  <text x="${rightEdge}" y="14.6" text-anchor="end" font-family="'DM Sans', Arial, sans-serif" font-size="4.6" font-weight="800" letter-spacing="0.15" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.femaleReward)}</text>
+  <text x="${rightEdge}" y="20.7" text-anchor="end" font-family="'DM Sans', Arial, sans-serif" font-size="4.6" font-weight="800" letter-spacing="0.15" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.maleReward)}</text>
+  <line x1="${STAMP_STRIP.marginMm}" y1="27" x2="${rightEdge}" y2="27" stroke="${inkHex}" stroke-width="0.3" stroke-opacity="0.5" stroke-dasharray="2 1.8"/>`
+      : '';
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${widthMm}mm" height="${heightMm}mm" viewBox="0 0 ${widthMm} ${heightMm}" role="img" aria-label="Kertas panjang ${widthMm} mm × ${heightMm} mm berisi ${STAMP_STRIP.count} bulatan stempel berdiameter 45 mm GGS Beauty &amp; Grooming">
+  <rect x="0" y="0" width="${widthMm}" height="${heightMm}" fill="#ffffff"/>
+  ${band}
+  ${cutMarks}
+  ${cells}
+</svg>`;
+}
+
 /** Builds a print-ready 45 mm × 45 mm vector SVG (1 unit = 0.1 mm) for rubber/flash stamp production. */
 export function buildLoyaltyStampSvg(inkHex: string): string {
-  const escapeXml = (value: string) =>
-    value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const slotsMarkup = STAMP_SLOTS.map(({ number, cx, cy, isReward }) => {
     if (isReward) {
       return [
