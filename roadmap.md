@@ -21,3 +21,8 @@
 - [x] Pisahkan MOU sebagai artifact PDF tersendiri dan hapus integrasinya dari desain feed sesuai koreksi pengguna.
 - [x] Tambahkan /mou-ggs di daftar halaman pratinjau, terpisah dari feed, lalu verifikasi navigasi dan unduhan PDF.
 - [x] Tajamkan teks pratinjau MOU dan tampilkan empat halaman berurutan ke bawah tanpa carousel.
+- [x] Rapikan isi dan bahasa MOU GGS tanpa mengubah nominal/ketentuan; perbarui /mou-ggs dan PDF A4.
+- [x] Pihak Kedua di MOU: tambah kolom Jabatan dan sebut "Karyawan" saja, bukan "Kapster".
+- [x] Lengkapi MOU GGS dengan pasal tambahan (hak & kewajiban, kerahasiaan & alat, pengakhiran, perselisihan) tanpa nominal baru.
+- [x] Teks isi MOU rata kanan-kiri.
+- [x] Logo di kepala MOU presisi di dalam pita, tidak melewati batas.
