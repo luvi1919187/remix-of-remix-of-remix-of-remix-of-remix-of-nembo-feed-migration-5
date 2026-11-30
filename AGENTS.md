@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- GGS Feed 69 plays and downloads the same project-owned MP4 through `GgsFestiveNailsVideo` and `PrebuiltVideoDownload`; why: the animated preview and saved video must match without depending on migrated media.
+- GGS video revisions use the earlier exported slide's cropped header/footer pixels as composition inputs when migrated overlay assets are inaccessible; why: the existing frame can be matched without redrawing its logo or contact text.
+- Family Gathering uses paired project-owned web and print artwork pointers in its dedicated tab; update both from the same composition so the preview matches the downloadable banner.

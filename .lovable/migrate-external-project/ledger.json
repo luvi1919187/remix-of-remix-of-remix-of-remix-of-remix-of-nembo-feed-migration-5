@@ -1,0 +1,104 @@
+{
+  "source": "github",
+  "repository": "https://github.com/sipet181818/nembo-feed-migration-5",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start v1 React application (Nempo Feed — Nempo Organizer Garut)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None — build OK, 56 test files (249 tests) passed, and desktop/mobile live preview verified."
+    },
+    {
+      "capability": "schema",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no database schema detected in source repository."
+    },
+    {
+      "capability": "records",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no database records detected in source repository."
+    },
+    {
+      "capability": "auth_identities",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no authentication detected in source repository."
+    },
+    {
+      "capability": "authorization",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no authorization rules detected in source repository."
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Static assets in src/assets and public/, plus 297 .asset.json pointers from prior Lovable projects",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Copy bundled static assets into the project; binary media referenced by .asset.json pointers (/__l5e/assets-v1/...) belong to previous project IDs and are not stored in GitHub, so they must be re-uploaded if needed."
+    },
+    {
+      "capability": "external_providers",
+      "source": "Google Fonts stylesheet",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None — Google Fonts links preserved in src/routes/__root.tsx."
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no API endpoints detected."
+    },
+    {
+      "capability": "callbacks",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no external callbacks detected."
+    },
+    {
+      "capability": "webhooks",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no webhooks detected."
+    },
+    {
+      "capability": "schedules",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no scheduled jobs detected."
+    },
+    {
+      "capability": "secrets",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no environment variables or secrets detected."
+    },
+    {
+      "capability": "cutover",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None — no external webhooks or callbacks to cut over."
+    },
+    {
+      "capability": "verification",
+      "source": "Build, unit tests, routes, and live preview of Nempo Feed",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": "None — verified build OK, 56 test files (249 tests), and live desktop/mobile preview rendering."
+    }
+  ]
+}
