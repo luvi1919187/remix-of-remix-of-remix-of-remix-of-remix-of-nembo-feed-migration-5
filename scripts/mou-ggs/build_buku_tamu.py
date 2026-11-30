@@ -5,8 +5,8 @@ from reportlab.pdfgen import canvas
 from ggs_doc import *  # noqa: F401,F403
 
 ROWS, ROW_H, HEAD_H, TOT_H = 20, 21, 26, 0
-COLS = [('No.', 24), ('Tanggal', 58), ('Nama Pelanggan', 112), ('Layanan', 104), ('Nomor WhatsApp', 104), ('Izin Video', 85)]
-SX = M + sum(w for _, w in COLS[:5])
+COLS = [('No.', 24), ('Nama Pelanggan', 108), ('Layanan', 90), ('Nomor WhatsApp', 92), ('Izin Video', 173)]
+SX = M + sum(w for _, w in COLS[:4])
 assert abs(sum(w for _, w in COLS) - CW) < 1
 
 c = canvas.Canvas(sys.argv[1], pagesize=A4)
@@ -29,7 +29,7 @@ for r in range(ROWS):
         c.setFillColor(PALE); c.rect(M, y - ROW_H, CW, ROW_H, fill=1, stroke=0)
     c.setFillColor(MUTED); c.setFont('Body', 8.5); c.drawCentredString(M + COLS[0][1] / 2, y - ROW_H / 2 - 3, str(r + 1))
     cy = y - ROW_H / 2
-    for bx, lab in ((SX + 7, 'Bersedia'), (SX + 50, 'Tidak')):
+    for bx, lab in ((SX + 6, 'Dengan wajah'), (SX + 70, 'Tanpa wajah'), (SX + 131, 'Tidak')):
         c.setStrokeColor(PINK); c.setLineWidth(.7); c.rect(bx, cy - 3.5, 7, 7, fill=0, stroke=1)
         c.setFillColor(MUTED); c.setFont('Body', 7); c.drawString(bx + 9.5, cy - 2.5, lab)
     y -= ROW_H
@@ -49,7 +49,7 @@ c.line(M, rows_bottom, W - M, rows_bottom); c.line(M, bottom, W - M, bottom)
 c.line(M, top - HEAD_H, M, bottom); c.line(W - M, top - HEAD_H, W - M, bottom)
 y = bottom - 13
 c.setFillColor(MUTED); c.setFont('Body', 8)
-c.drawString(M, y, 'Dengan mencentang Bersedia, pelanggan mengizinkan GGS merekam & membagikan video layanan di media sosial.')
+c.drawString(M, y, 'Izin Video: Dengan wajah = boleh tampil jelas; Tanpa wajah = hanya rambut/hasil layanan; Tidak = tidak direkam.')
 y -= 26
 end = signatures(c, y, ('Mengetahui', 'PEMILIK USAHA'), ('Dicatat oleh', 'RESEPSIONIS / ADMIN'))
 print('lowest y', round(end), '(footer top 52)')
