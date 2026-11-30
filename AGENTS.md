@@ -39,3 +39,4 @@ use the editor.
 - New GGS print forms import the shared header/footer and helpers from `scripts/mou-ggs/ggs_doc.py` (run from that folder) and get their own route + `public/downloads/<name>-a4.pdf` + 240 DPI page image, like /kasbon-ggs; why: one source for the shared look, and each preview must match its download.
 - Customer arrival register (buku tamu) lives on /buku-tamu-ggs, built by `scripts/mou-ggs/build_buku_tamu.py`; why: same print-form pattern as kasbon.
 - GGS SOP handbook lives on /sop-ggs, built by `scripts/mou-ggs/build_sop.py` (auto-paginated, page images page-N.png); why: same print-form pattern.
+- Employee absence register lives on /izin-ggs, built by `scripts/mou-ggs/build_izin.py`; why: same print-form pattern.

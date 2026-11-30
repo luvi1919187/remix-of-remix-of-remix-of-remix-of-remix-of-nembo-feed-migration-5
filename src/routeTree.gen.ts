@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BukuTamuGgsRouteImport } from './routes/buku-tamu-ggs'
+import { Route as IzinGgsRouteImport } from './routes/izin-ggs'
 import { Route as KasbonGgsRouteImport } from './routes/kasbon-ggs'
 import { Route as MouGgsRouteImport } from './routes/mou-ggs'
 import { Route as PembagianHasilGgsRouteImport } from './routes/pembagian-hasil-ggs'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const BukuTamuGgsRoute = BukuTamuGgsRouteImport.update({
   id: '/buku-tamu-ggs',
   path: '/buku-tamu-ggs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IzinGgsRoute = IzinGgsRouteImport.update({
+  id: '/izin-ggs',
+  path: '/izin-ggs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KasbonGgsRoute = KasbonGgsRouteImport.update({
@@ -62,6 +68,7 @@ const NempoFeedSplatRoute = NempoFeedSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/buku-tamu-ggs': typeof BukuTamuGgsRoute
+  '/izin-ggs': typeof IzinGgsRoute
   '/kasbon-ggs': typeof KasbonGgsRoute
   '/mou-ggs': typeof MouGgsRoute
   '/pembagian-hasil-ggs': typeof PembagianHasilGgsRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buku-tamu-ggs': typeof BukuTamuGgsRoute
+  '/izin-ggs': typeof IzinGgsRoute
   '/kasbon-ggs': typeof KasbonGgsRoute
   '/mou-ggs': typeof MouGgsRoute
   '/pembagian-hasil-ggs': typeof PembagianHasilGgsRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/buku-tamu-ggs': typeof BukuTamuGgsRoute
+  '/izin-ggs': typeof IzinGgsRoute
   '/kasbon-ggs': typeof KasbonGgsRoute
   '/mou-ggs': typeof MouGgsRoute
   '/pembagian-hasil-ggs': typeof PembagianHasilGgsRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/buku-tamu-ggs'
+    | '/izin-ggs'
     | '/kasbon-ggs'
     | '/mou-ggs'
     | '/pembagian-hasil-ggs'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/buku-tamu-ggs'
+    | '/izin-ggs'
     | '/kasbon-ggs'
     | '/mou-ggs'
     | '/pembagian-hasil-ggs'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/buku-tamu-ggs'
+    | '/izin-ggs'
     | '/kasbon-ggs'
     | '/mou-ggs'
     | '/pembagian-hasil-ggs'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BukuTamuGgsRoute: typeof BukuTamuGgsRoute
+  IzinGgsRoute: typeof IzinGgsRoute
   KasbonGgsRoute: typeof KasbonGgsRoute
   MouGgsRoute: typeof MouGgsRoute
   PembagianHasilGgsRoute: typeof PembagianHasilGgsRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/buku-tamu-ggs'
       fullPath: '/buku-tamu-ggs'
       preLoaderRoute: typeof BukuTamuGgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/izin-ggs': {
+      id: '/izin-ggs'
+      path: '/izin-ggs'
+      fullPath: '/izin-ggs'
+      preLoaderRoute: typeof IzinGgsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kasbon-ggs': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BukuTamuGgsRoute: BukuTamuGgsRoute,
+  IzinGgsRoute: IzinGgsRoute,
   KasbonGgsRoute: KasbonGgsRoute,
   MouGgsRoute: MouGgsRoute,
   PembagianHasilGgsRoute: PembagianHasilGgsRoute,
