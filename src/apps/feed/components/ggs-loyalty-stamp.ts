@@ -1,3 +1,5 @@
+import floralBouquet from '@/assets/ggs-beauty-floral-bouquet.png?inline';
+
 export type StampInkId = 'magenta' | 'navy' | 'black';
 
 export type StampInkPreset = {
@@ -113,33 +115,50 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   const cy = stripStampCenterY(variant);
   const rightEdge = widthMm - STAMP_STRIP.marginMm;
 
+  const floralImage = (x: number, y: number, width: number, height: number, fit = 'slice', opacity = 1) =>
+    `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="0 0 1536 512" preserveAspectRatio="xMidYMid ${fit}" opacity="${opacity}"><use href="#ggs-beauty-bouquet"/></svg>`;
+
   const cutMarks = STAMP_STRIP_CELLS.slice(0, -1)
     .map((cell) => {
       const x = cell.offsetX + STAMP_STRIP.diameterMm / 2 + STAMP_STRIP.gapMm / 2;
-      return `<line x1="${x}" y1="2" x2="${x}" y2="${heightMm - 2}" stroke="${inkHex}" stroke-width="0.25" stroke-opacity="0.4" stroke-dasharray="1.6 1.6"/>`;
+      return `<line x1="${x}" y1="${variant === 'banded' ? 30 : 2}" x2="${x}" y2="${heightMm - 2}" stroke="${inkHex}" stroke-width="0.25" stroke-opacity="0.25" stroke-dasharray="1 1.6"/>`;
     })
     .join('\n  ');
 
   const cells = STAMP_STRIP_CELLS.map((cell) => `<g>
+    ${variant === 'banded' ? `<circle cx="${cell.offsetX}" cy="${cy}" r="23.2" fill="none" stroke="${inkHex}" stroke-width="0.25" stroke-dasharray="0.4 0.8"/>
+    <circle cx="${cell.offsetX}" cy="${cy}" r="22.5" fill="#ffffff"/>
+    <rect x="${cell.offsetX - 3.5}" y="${stripStampLabelY(variant) - 3}" width="7" height="4.2" rx="2.1" fill="${inkHex}"/>` : ''}
     <circle cx="${cell.offsetX}" cy="${cy}" r="22.25" fill="none" stroke="${inkHex}" stroke-width="0.5"/>
-    <text x="${cell.offsetX}" y="${stripStampLabelY(variant)}" text-anchor="middle" font-family="'DM Sans', Arial, sans-serif" font-size="2.5" font-weight="800" fill="${inkHex}">${cell.number}</text>
+    <text x="${cell.offsetX}" y="${stripStampLabelY(variant)}" text-anchor="middle" font-family="'DM Sans', Arial, sans-serif" font-size="2.5" font-weight="800" fill="${variant === 'banded' ? '#ffffff' : inkHex}">${cell.number}</text>
   </g>`).join('\n  ');
 
   const band =
     variant === 'banded'
-      ? `<rect x="0" y="0" width="${widthMm}" height="23" fill="${inkHex}" fill-opacity="0.07"/>
-  <text x="12" y="13" font-family="Georgia, serif" font-size="10" font-style="italic" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.brand)}</text>
-  <text x="12" y="20" font-family="Arial, sans-serif" font-size="3" font-weight="700" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.subtitle)}</text>
-  <g fill="none" stroke="${inkHex}" stroke-width="0.35" stroke-opacity="0.65">
-    <path d="M 182 12 H 227 M 259 12 H 305"/>
-    ${[233, 243, 253].map((cx) => `<g transform="translate(${cx} 12)">
-      ${[0, 60, 120].map((angle) => `<ellipse rx="1.5" ry="4.5" transform="rotate(${angle})"/>`).join('')}
-      <circle r="0.8"/>
-    </g>`).join('')}
+      ? `<defs>
+    <image id="ggs-beauty-bouquet" href="${floralBouquet}" width="1536" height="512"/>
+    <pattern id="ggs-beauty-lattice" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M 0 4 L 4 0 L 8 4 L 4 8 Z" fill="none" stroke="${inkHex}" stroke-width="0.15" stroke-opacity="0.12"/>
+    </pattern>
+    <mask id="ggs-beauty-exterior">
+      <rect width="${widthMm}" height="${heightMm}" fill="#ffffff"/>
+      ${STAMP_STRIP_CELLS.map((cell) => `<circle cx="${cell.offsetX}" cy="${cy}" r="23.5" fill="#000000"/>`).join('')}
+    </mask>
+  </defs>
+  <rect width="${widthMm}" height="${heightMm}" fill="${inkHex}" fill-opacity="0.09"/>
+  <rect width="${widthMm}" height="${heightMm}" fill="url(#ggs-beauty-lattice)"/>
+  <g mask="url(#ggs-beauty-exterior)">
+    ${[-22, 98, 218, 338, 458].map((x) => floralImage(x, 36, 100, 44, 'slice', 0.7)).join('')}
   </g>
-  <text x="${rightEdge - 7}" y="9" text-anchor="end" font-family="Arial, sans-serif" font-size="3.5" font-weight="700" fill="${inkHex}">SETELAH ${GGS_BEAUTY_CARD.visitsRequired}× KUNJUNGAN</text>
-  <text x="${rightEdge - 7}" y="18.5" text-anchor="end" font-family="Georgia, serif" font-size="7" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.reward)}</text>
-  <line x1="${STAMP_STRIP.marginMm}" y1="24" x2="${rightEdge}" y2="24" stroke="${inkHex}" stroke-width="0.3" stroke-opacity="0.5" stroke-dasharray="2 1.8"/>`
+  <rect x="0" y="0" width="${widthMm}" height="24" fill="${inkHex}"/>
+  <rect x="2" y="2" width="${widthMm - 4}" height="20" rx="1" fill="none" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.55"/>
+  ${floralImage(-23, -1, 68, 27)}
+  ${floralImage(157, -2, 169, 28, 'meet')}
+  ${floralImage(473, -1, 68, 27)}
+  <text x="46" y="14.5" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.brand)}</text>
+  <text x="46" y="21" font-family="Arial, sans-serif" font-size="3" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.subtitle)}</text>
+  <text x="${rightEdge - 18}" y="9" text-anchor="end" font-family="Arial, sans-serif" font-size="3.5" font-weight="700" fill="#ffffff">SETELAH ${GGS_BEAUTY_CARD.visitsRequired}× KUNJUNGAN</text>
+  <text x="${rightEdge - 18}" y="18.5" text-anchor="end" font-family="Georgia, serif" font-size="7.5" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.reward)}</text>`
       : '';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
