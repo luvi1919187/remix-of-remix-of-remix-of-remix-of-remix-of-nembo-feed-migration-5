@@ -1,4 +1,5 @@
 import hairSilhouette from '@/assets/ggs-beauty-woman-hair-silhouette.png?inline';
+import menHairSilhouette from '@/assets/ggs-men-hair-silhouette.svg?inline';
 
 export type StampInkId = 'magenta' | 'navy' | 'black';
 
@@ -44,6 +45,7 @@ export const STAMP_SLOTS = Array.from({ length: GGS_LOYALTY_STAMP.stampCount }, 
 /* ============ Long strip of paper with 10 round stamps ============ */
 
 export type StampStripVariant = 'plain' | 'banded';
+export type StampCardAudience = 'women' | 'men';
 
 export const GGS_BEAUTY_CARD = {
   brand: 'GGS Beauty',
@@ -53,6 +55,17 @@ export const GGS_BEAUTY_CARD = {
   whatsapp: '0823-4277-7723',
   instagram: '@ggsbeauty.hair.co',
 } as const;
+
+export const GGS_MEN_CARD = {
+  brand: 'GGS Barber',
+  subtitle: 'KARTU LANGGANAN • KHUSUS COWOK',
+  visitsRequired: 10,
+  reward: 'GRATIS CUKUR',
+  whatsapp: '0813-3335-9200',
+  instagram: '@hairstudio.ggs.grt',
+} as const;
+
+export const STAMP_CARDS = { women: GGS_BEAUTY_CARD, men: GGS_MEN_CARD } as const;
 
 export const STAMP_STRIP = {
   count: 10,
@@ -116,7 +129,8 @@ const escapeXml = (value: string) =>
  * Builds a print-ready vector SVG of the long strip of paper carrying ten Ø 45 mm
  * round stamps in one row. 1 SVG unit = 1 mm, so width/height carry real millimetres.
  */
-export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 'plain'): string {
+export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 'plain', audience: StampCardAudience = 'women'): string {
+  const card = STAMP_CARDS[audience];
   const { widthMm, heightMm } = STAMP_STRIP_SIZES[variant];
   const cy = stripStampCenterY(variant);
   const rightEdge = widthMm - STAMP_STRIP.marginMm;
@@ -142,7 +156,7 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   const band =
     variant === 'banded'
       ? `<defs>
-    <image id="ggs-beauty-hair" href="${hairSilhouette}" width="1024" height="1024"/>
+    <image id="ggs-beauty-hair" href="${audience === 'men' ? menHairSilhouette : hairSilhouette}" width="1024" height="1024"/>
     <pattern id="ggs-beauty-salon-pattern" width="32" height="16" patternUnits="userSpaceOnUse">
       <path d="M -8 16 Q 0 -4 8 8 T 24 8 T 40 8 M -6 16 Q 2 -2 10 10 T 26 10 T 42 10" fill="none" stroke="${inkHex}" stroke-width="0.2" stroke-opacity="0.1"/>
     </pattern>
@@ -164,19 +178,19 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   <g transform="translate(166 12.3) scale(0.45)" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
     <path d="M 1 0 H 2.5 L 3.5 2 L 2.5 3 Q 3.5 5 5 5.5 L 6 4.5 L 8 5.5 V 7 Q 1 8 0 1 Z"/>
   </g>
-  <text x="171.5" y="15.5" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.whatsapp)}</text>
+  <text x="171.5" y="15.5" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#ffffff">${escapeXml(card.whatsapp)}</text>
   <g transform="translate(201 12.6) scale(0.5)" fill="none" stroke="#ffffff" stroke-width="1">
     <rect width="7" height="7" rx="2"/><circle cx="3.5" cy="3.5" r="1.7"/><circle cx="5.6" cy="1.4" r="0.3"/>
   </g>
-  <text x="206.5" y="15.5" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.instagram)}</text>
-  <text x="32" y="14.5" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.brand)}</text>
-  <text x="32" y="21" font-family="Arial, sans-serif" font-size="3" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.subtitle)}</text>
-  <text x="${rightEdge - 18}" y="9" text-anchor="end" font-family="Arial, sans-serif" font-size="3.5" font-weight="700" fill="#ffffff">SETELAH ${GGS_BEAUTY_CARD.visitsRequired}× KUNJUNGAN</text>
-  <text x="${rightEdge - 18}" y="18.5" text-anchor="end" font-family="Georgia, serif" font-size="7.5" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.reward)}</text>`
+  <text x="206.5" y="15.5" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#ffffff">${escapeXml(card.instagram)}</text>
+  <text x="32" y="14.5" font-family="Georgia, serif" font-size="12" font-style="${audience === 'men' ? 'normal' : 'italic'}" fill="#ffffff">${escapeXml(card.brand)}</text>
+  <text x="32" y="21" font-family="Arial, sans-serif" font-size="3" font-weight="700" fill="#ffffff">${escapeXml(card.subtitle)}</text>
+  <text x="${rightEdge - 18}" y="9" text-anchor="end" font-family="Arial, sans-serif" font-size="3.5" font-weight="700" fill="#ffffff">SETELAH ${card.visitsRequired}× KUNJUNGAN</text>
+  <text x="${rightEdge - 18}" y="18.5" text-anchor="end" font-family="Georgia, serif" font-size="7.5" fill="#ffffff">${escapeXml(card.reward)}</text>`
       : '';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${widthMm}mm" height="${heightMm}mm" viewBox="0 0 ${widthMm} ${heightMm}" role="img" aria-label="Kartu GGS Beauty ${widthMm} mm × ${heightMm} mm berisi ${STAMP_STRIP.count} bulatan kosong berdiameter 45 mm">
+<svg xmlns="http://www.w3.org/2000/svg" width="${widthMm}mm" height="${heightMm}mm" viewBox="0 0 ${widthMm} ${heightMm}" role="img" aria-label="Kartu ${escapeXml(card.brand)} ${widthMm} mm × ${heightMm} mm berisi ${STAMP_STRIP.count} bulatan kosong berdiameter 45 mm">
   <rect x="0" y="0" width="${widthMm}" height="${heightMm}" fill="#ffffff"/>
   ${band}
   ${cutMarks}

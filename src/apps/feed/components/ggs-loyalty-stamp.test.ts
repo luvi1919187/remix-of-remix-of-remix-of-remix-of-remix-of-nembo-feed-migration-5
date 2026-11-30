@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   GGS_LOYALTY_STAMP,
   GGS_BEAUTY_CARD,
+  GGS_MEN_CARD,
   STAMP_STRIP,
   STAMP_STRIP_CELLS,
   STAMP_STRIP_SIZES,
@@ -42,6 +43,21 @@ describe('GGS 10-stamp round loyalty stamp spec', () => {
 });
 
 describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
+  it('awards men a free haircut after exactly ten visits', () => {
+    expect(GGS_MEN_CARD.visitsRequired).toBe(10);
+    expect(GGS_MEN_CARD.reward).toBe('GRATIS CUKUR');
+  });
+
+  it('uses the men’s own WhatsApp contact rather than the women’s', () => {
+    expect(GGS_MEN_CARD.whatsapp).toBe('0813-3335-9200');
+    expect(GGS_MEN_CARD.whatsapp).not.toBe(GGS_BEAUTY_CARD.whatsapp);
+  });
+
+  it('uses the men’s own Instagram contact rather than the women’s', () => {
+    expect(GGS_MEN_CARD.instagram).toBe('@hairstudio.ggs.grt');
+    expect(GGS_MEN_CARD.instagram).not.toBe(GGS_BEAUTY_CARD.instagram);
+  });
+
   it('makes the plain strip exactly 487 mm long and 55 mm tall', () => {
     expect(STRIP_LENGTH_MM).toBe(487);
     expect(STRIP_HEIGHT_PLAIN_MM).toBe(55);

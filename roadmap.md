@@ -10,3 +10,6 @@
 - [x] Verify the WhatsApp number and Instagram handle print fully inside the paper.
 - [x] Drop the keep-the-card text from the bottom of the strip and shrink the strip back to a plain bottom margin.
 - [x] Put WhatsApp and Instagram on one line with small logos, then verify both fit without touching anything.
+
+- [x] Add a matching men’s stamp card with the free-haircut reward.
+- [x] Use separate men’s WhatsApp and Instagram contacts; verify preview and exports.

@@ -1,8 +1,10 @@
 import { Download, FileCode2, LoaderCircle } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import {
   GGS_LOYALTY_STAMP,
   STAMP_INK_PRESETS,
+  STAMP_CARDS,
   STAMP_STRIP,
   STAMP_STRIP_SIZES,
   STAMP_SLOTS,
@@ -11,6 +13,7 @@ import {
   stripExportPx,
   type StampInkId,
   type StampStripVariant,
+  type StampCardAudience,
 } from './ggs-loyalty-stamp';
 import './GgsLoyaltyStamp.css';
 
@@ -22,7 +25,8 @@ const STRIP_VARIANTS: readonly { id: StampStripVariant; label: string; note: str
 ];
 
 export function GgsLoyaltyStamp() {
-  const [inkId, setInkId] = useState<StampInkId>('magenta');
+  const [audience, setAudience] = useState<StampCardAudience>('men');
+  const [inkId, setInkId] = useState<StampInkId>('navy');
   const [variant, setVariant] = useState<StampStripVariant>('banded');
   const [isExportingPng, setIsExportingPng] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -33,11 +37,12 @@ export function GgsLoyaltyStamp() {
     };
 
   const stripSize = STAMP_STRIP_SIZES[variant];
+  const card = STAMP_CARDS[audience];
   const stripPx = useMemo(() => stripExportPx(variant), [variant]);
 
   const stripMarkup = useMemo(
-    () => buildStampStripSvg(activeInk.hex, variant),
-    [activeInk.hex, variant],
+    () => buildStampStripSvg(activeInk.hex, variant, audience),
+    [activeInk.hex, variant, audience],
   );
 
   const circleMarkup = useMemo(
@@ -59,7 +64,7 @@ export function GgsLoyaltyStamp() {
   const handleDownloadStripSvg = () => {
     downloadBlob(
       new Blob([stripMarkup], { type: 'image/svg+xml;charset=utf-8' }),
-      `ggs-karta-stempel-${stripSize.widthMm}x${stripSize.heightMm}mm-${activeInk.id}.svg`,
+      `ggs-kartu-stempel-${audience === 'men' ? 'cowok' : 'cewek'}-${stripSize.widthMm}x${stripSize.heightMm}mm-${activeInk.id}.svg`,
     );
   };
 
@@ -111,7 +116,7 @@ export function GgsLoyaltyStamp() {
         stripMarkup,
         stripPx.width,
         stripPx.height,
-        `ggs-karta-stempel-${stripSize.widthMm}x${stripSize.heightMm}mm-${STAMP_STRIP.exportDpi}dpi-${activeInk.id}.png`,
+        `ggs-kartu-stempel-${audience === 'men' ? 'cowok' : 'cewek'}-${stripSize.widthMm}x${stripSize.heightMm}mm-${STAMP_STRIP.exportDpi}dpi-${activeInk.id}.png`,
       );
     } catch {
       setExportError('PNG kertas panjang gagal dibuat. Silakan coba lagi.');
@@ -141,14 +146,28 @@ export function GgsLoyaltyStamp() {
   return (
     <section className="ggst-root" aria-label="Kertas panjang berisi 10 bulatan stempel">
       <header className="ggst-header">
-        <p className="ggst-eyebrow">KARTU STEMPEL PELANGGAN · KHUSUS CEWEK</p>
+        <p className="ggst-eyebrow">KARTU STEMPEL PELANGGAN · {audience === 'men' ? 'KHUSUS COWOK' : 'KHUSUS CEWEK'}</p>
         <h1 className="ggst-title">
-          GGS Beauty · 10 Bulatan Stempel Ø 4,5 cm
+          {card.brand} · 10 Bulatan Stempel Ø 4,5 cm
         </h1>
         <p className="ggst-meta">
-          Datang 10× gratis creambath
+          Datang 10× {audience === 'men' ? 'gratis cukur' : 'gratis creambath'}
         </p>
       </header>
+
+      <div className="ggst-inks" role="group" aria-label="Pilih kartu pelanggan">
+        {(['women', 'men'] as const).map((option) => (
+          <Button key={option} variant="unstyled" size="unstyled" className="ggst-ink-btn"
+            aria-pressed={audience === option}
+            onClick={() => {
+              setAudience(option);
+              setInkId(option === 'men' ? 'navy' : 'magenta');
+              setExportError(null);
+            }}>
+            {option === 'men' ? 'Cowok' : 'Cewek'}
+          </Button>
+        ))}
+      </div>
 
       <div className="ggst-size">
         <div className="ggst-size-box">
