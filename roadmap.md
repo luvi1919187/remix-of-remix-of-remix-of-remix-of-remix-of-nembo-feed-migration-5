@@ -18,3 +18,4 @@
 - [x] Batalkan perubahan merek kartu: pengguna menjelaskan bahwa yang dimaksud adalah artifact MOU terpisah.
 - [x] Buat artifact MOU GGS baru dalam PDF A4 berdasarkan empat halaman contoh, dengan logo GGS cewek dan header/footer elegan; periksa seluruh halaman.
 - [x] Masukkan MOU ke pratinjau melalui tab MOU GGS, navigasi empat halaman dan unduh PDF A4.
+- [x] Pisahkan MOU sebagai artifact PDF tersendiri dan hapus integrasinya dari desain feed sesuai koreksi pengguna.

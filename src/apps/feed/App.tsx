@@ -273,7 +273,6 @@ import ggsBekamPromoStripPng from '@/assets/ggs/ggs-feed-46-bekam-promo-strip-no
 import ggsBekamPromoStripBrandedPng from '@/assets/ggs/ggs-feed-46-bekam-promo-strip.png.asset.json';
 import { GgsServicesSlide, GGS_SERVICES_SLIDES } from './components/GgsServicesSlide';
 import { GgsLoyaltyStamp } from './components/GgsLoyaltyStamp';
-import { GgsMou } from './components/GgsMou';
 import { GgsRatusPromoSlide } from './components/GgsRatusPromoSlide';
 import { KalaMudaRecruitSlide } from './components/KalaMudaRecruitSlide';
 import { KalaMudaActivitiesSlide } from './components/KalaMudaActivitiesSlide';
@@ -3288,7 +3287,6 @@ function App() {
     | 'bumper-djmc'
     | 'family-banner'
     | 'loyalty-stamp'
-    | 'mou'
   >('nempo');
   const [activeSlide, setActiveSlide] = useState<FeedSlide>(32);
   const [activeClientSlide, setActiveClientSlide] = useState<ClientSlide>(3);
@@ -3310,7 +3308,6 @@ function App() {
 
   /** Bumper 5 recording pass: `?nbt=css` swaps the whole page for the lettering-only stage. */
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('artifact') === 'mou') setActiveFeed('mou');
     setNbtCapture(
       new URLSearchParams(window.location.search).get('nbt') === 'css',
     );
@@ -3346,7 +3343,6 @@ function App() {
   const isNempoStory = activeFeed === 'nempo-story';
   const isFamilyBanner = activeFeed === 'family-banner';
   const isLoyaltyStamp = activeFeed === 'loyalty-stamp';
-  const isMou = activeFeed === 'mou';
   const isGgsGrandOpeningSlide =
     activeFeed === 'client' && activeClientSlide === 3;
   const isGgsRatusVideoSlide =
@@ -3631,7 +3627,7 @@ function App() {
   };
 
   const visibleSlides =
-    isPhotobooth || isMemberCard || isCalendar || isGgsMen || isGarutBeans || isNempoStory || isLoyaltyStamp || isMou
+    isPhotobooth || isMemberCard || isCalendar || isGgsMen || isGarutBeans || isNempoStory || isLoyaltyStamp
       ? []
       : isGgsFeed
       ? isGgsStory
@@ -3849,7 +3845,6 @@ function App() {
           >
             Stempel 10×
           </button>
-          <Button role="tab" aria-selected={isMou} onClick={() => setActiveFeed('mou')} variant={isMou ? 'default' : 'secondary'} size="sm" className="shrink-0 rounded-full">MOU GGS</Button>
           <button
             type="button"
             role="tab"
@@ -4028,7 +4023,7 @@ function App() {
           </div>
         )}
         {isGgsMen && ggsMenSlide === 1 && <div className="mb-3"><Button asChild><a href={ggsMenVideo.url} download="GGS-Cowok-Pilihan-Rambut.mp4"><Download className="h-4 w-4" aria-hidden="true" />Download video · MP4 1440×1920</a></Button></div>}
-        {!isGgsMen && !isCoupon && !isQCard && !isSpreadsheet && !isRundown && !isBumper && !isNempoStory && !isNempoBumper && !isFamilyBanner && !isLoyaltyStamp && !isMou && (
+        {!isGgsMen && !isCoupon && !isQCard && !isSpreadsheet && !isRundown && !isBumper && !isNempoStory && !isNempoBumper && !isFamilyBanner && !isLoyaltyStamp && (
           <div className="mb-3 flex flex-col items-center gap-2">
             {activeFeed === 'client' && activeClientSlide === 12 ? (
               <Button asChild>
@@ -4886,8 +4881,6 @@ function App() {
           <GgsMemberCardDesigner exportRef={exportRef} />
         ) : isLoyaltyStamp ? (
           <GgsLoyaltyStamp />
-        ) : isMou ? (
-          <GgsMou />
         ) : isPhotobooth ? (
           <GgsBeautyPhotobooth exportRef={exportRef} />
         ) : isCalendar ? (
@@ -5003,7 +4996,7 @@ function App() {
             ))}
           </div>
         )}
-        {!isGgsMen && !isGarutBeans && !isNempoStory && !isSpreadsheet && !isRundown && !isBumper && !isNempoBumper && !isCoupon && !isQCard && !isPhotobooth && !isMemberCard && !isCalendar && !isFamilyBanner && !isLoyaltyStamp && !isMou && <div
+        {!isGgsMen && !isGarutBeans && !isNempoStory && !isSpreadsheet && !isRundown && !isBumper && !isNempoBumper && !isCoupon && !isQCard && !isPhotobooth && !isMemberCard && !isCalendar && !isFamilyBanner && !isLoyaltyStamp && <div
           className="mt-4 flex max-w-[94vw] items-center gap-1 overflow-x-auto rounded-full bg-[#062f4d] p-1 shadow-[0_8px_20px_rgba(0,40,78,0.2)] max-[640px]:mb-4 max-[640px]:gap-0.5 max-[640px]:p-0.5"
           aria-label={
             isGgsStory
