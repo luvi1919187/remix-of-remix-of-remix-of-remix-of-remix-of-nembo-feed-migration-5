@@ -5,7 +5,8 @@ from reportlab.pdfgen import canvas
 from ggs_doc import *  # noqa: F401,F403
 
 ROWS, ROW_H, HEAD_H, TOT_H = 18, 21, 26, 24
-COLS = [('No.', 26), ('Tanggal', 72), ('Nama Karyawan', 128), ('Jumlah Kasbon (Rp)', 104), ('Keterangan', 87), ('Paraf', 70)]
+COLS = [('No.', 24), ('Tanggal', 62), ('Nama Karyawan', 110), ('Jumlah Kasbon (Rp)', 92), ('Keterangan', 70), ('Status Bayar', 77), ('Paraf', 52)]
+SX = M + sum(w for _, w in COLS[:5])
 assert abs(sum(w for _, w in COLS) - CW) < 1
 
 c = canvas.Canvas(sys.argv[1], pagesize=A4)
@@ -27,6 +28,10 @@ for r in range(ROWS):
     if r % 2:
         c.setFillColor(PALE); c.rect(M, y - ROW_H, CW, ROW_H, fill=1, stroke=0)
     c.setFillColor(MUTED); c.setFont('Body', 8.5); c.drawCentredString(M + COLS[0][1] / 2, y - ROW_H / 2 - 3, str(r + 1))
+    cy = y - ROW_H / 2
+    for bx, lab in ((SX + 7, 'Lunas'), (SX + 42, 'Belum')):
+        c.setStrokeColor(PINK); c.setLineWidth(.7); c.rect(bx, cy - 3.5, 7, 7, fill=0, stroke=1)
+        c.setFillColor(MUTED); c.setFont('Body', 7); c.drawString(bx + 9.5, cy - 2.5, lab)
     y -= ROW_H
 rows_bottom = y
 lx = M + sum(w for _, w in COLS[:3])
@@ -44,7 +49,7 @@ c.line(M, rows_bottom, W - M, rows_bottom); c.line(M, bottom, W - M, bottom)
 c.line(M, top - HEAD_H, M, bottom); c.line(W - M, top - HEAD_H, W - M, bottom)
 y = bottom - 13
 c.setFillColor(MUTED); c.setFont('Body', 8)
-c.drawString(M, y, 'Karyawan membubuhkan paraf saat menerima uang. Kolom Keterangan untuk catatan, misalnya tanggal lunas.')
+c.drawString(M, y, 'Karyawan membubuhkan paraf saat menerima uang. Centang Status Bayar (Lunas / Belum); tulis tanggal lunas di Keterangan.')
 y -= 26
 end = signatures(c, y, ('Mengetahui', 'PEMILIK USAHA'), ('Dicatat oleh', 'ADMIN'))
 print('lowest y', round(end), '(footer top 52)')
