@@ -30,3 +30,4 @@
 - [x] Tambah halaman /pembagian-hasil-ggs dengan pratinjau dan tombol unduh PDF A4.
 - [x] Lembar pembagian hasil: Nama Karyawan dipindah ke atas tabel.
 - [x] Buat halaman /kasbon-ggs: formulir kasbon (peminjaman uang) karyawan A4 dengan unduh PDF.
+- [x] Ubah kasbon jadi lembar daftar: satu lembar untuk banyak nama karyawan dan tanggal.
