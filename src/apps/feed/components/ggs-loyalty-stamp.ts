@@ -61,6 +61,7 @@ export const STAMP_STRIP = {
   gapMm: 3,
   marginMm: 5,
   bandMm: 25,
+  reminderBandMm: 12,
   exportDpi: 300,
 } as const;
 
@@ -73,8 +74,12 @@ export const STRIP_LENGTH_MM =
 /** 5 + 45 + 5 = 55 mm */
 export const STRIP_HEIGHT_PLAIN_MM = STAMP_STRIP.diameterMm + STAMP_STRIP.marginMm * 2;
 
-/** 25 + 5 + 45 + 5 = 80 mm */
-export const STRIP_HEIGHT_BANDED_MM = STRIP_HEIGHT_PLAIN_MM + STAMP_STRIP.bandMm;
+/** 25 + 5 + 45 + 12 = 87 mm */
+export const STRIP_HEIGHT_BANDED_MM =
+  STAMP_STRIP.bandMm +
+  STAMP_STRIP.marginMm +
+  STAMP_STRIP.diameterMm +
+  STAMP_STRIP.reminderBandMm;
 
 export const STAMP_STRIP_SIZES: Record<StampStripVariant, { widthMm: number; heightMm: number }> = {
   plain: { widthMm: STRIP_LENGTH_MM, heightMm: STRIP_HEIGHT_PLAIN_MM },
@@ -119,18 +124,19 @@ const heartPath = (cx: number, cy: number, s: number) =>
  * and of the paper's cut edge.
  */
 function buildReminderMarkup(inkHex: string, widthMm: number, heightMm: number) {
-  const baseline = heightMm - 1.7;
-  const midY = baseline - 0.9;
+  const bandTop = heightMm - STAMP_STRIP.reminderBandMm;
+  const baseline = bandTop + 8.5;
+  const midY = baseline - 1.1;
   const centre = widthMm / 2;
-  const textHalf = 36;
+  const textHalf = 42;
   const ruleStart = centre - textHalf - 12;
   const ruleEnd = centre + textHalf + 12;
   return `<g>
     <line x1="${ruleStart}" y1="${midY}" x2="${centre - textHalf - 4}" y2="${midY}" stroke="${inkHex}" stroke-width="0.25" stroke-opacity="0.45"/>
     <line x1="${centre + textHalf + 4}" y1="${midY}" x2="${ruleEnd}" y2="${midY}" stroke="${inkHex}" stroke-width="0.25" stroke-opacity="0.45"/>
-    <path d="${heartPath(ruleStart - 2.6, midY, 1.7)}" fill="${inkHex}" fill-opacity="0.8"/>
-    <path d="${heartPath(ruleEnd + 2.6, midY, 1.7)}" fill="${inkHex}" fill-opacity="0.8"/>
-    <text x="${centre}" y="${baseline}" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="2.7" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.reminder)}</text>
+    <path d="${heartPath(ruleStart - 2.6, midY, 1.9)}" fill="${inkHex}" fill-opacity="0.8"/>
+    <path d="${heartPath(ruleEnd + 2.6, midY, 1.9)}" fill="${inkHex}" fill-opacity="0.8"/>
+    <text x="${centre}" y="${baseline}" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="3.2" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.reminder)}</text>
   </g>`;
 }
 
@@ -156,7 +162,7 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   const cells = STAMP_STRIP_CELLS.map((cell) => `<g>
     ${variant === 'banded' ? `<circle cx="${cell.offsetX}" cy="${cy}" r="23.2" fill="none" stroke="${inkHex}" stroke-width="0.25" stroke-dasharray="0.4 0.8"/>
     <circle cx="${cell.offsetX}" cy="${cy}" r="22.5" fill="#ffffff"/>
-    <rect x="${cell.offsetX - 3.5}" y="${stripStampLabelY(variant) - 3}" width="7" height="4.2" rx="2.1" fill="${inkHex}"/>` : ''}
+    <rect x="${cell.offsetX - 3.2}" y="${stripStampLabelY(variant) - 2.9}" width="6.4" height="3.4" rx="1.7" fill="${inkHex}"/>` : ''}
     <circle cx="${cell.offsetX}" cy="${cy}" r="22.25" fill="none" stroke="${inkHex}" stroke-width="0.5"/>
     <text x="${cell.offsetX}" y="${stripStampLabelY(variant)}" text-anchor="middle" font-family="'DM Sans', Arial, sans-serif" font-size="2.5" font-weight="800" fill="${variant === 'banded' ? '#ffffff' : inkHex}">${cell.number}</text>
   </g>`).join('\n  ');
@@ -176,7 +182,7 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   <rect width="${widthMm}" height="${heightMm}" fill="${inkHex}" fill-opacity="0.09"/>
   <rect width="${widthMm}" height="${heightMm}" fill="url(#ggs-beauty-salon-pattern)"/>
   <g mask="url(#ggs-beauty-exterior)">
-    ${[0, 2, 4].map((dy) => `<path d="M 0 ${heightMm - 5 + dy} Q 60 ${heightMm - 20 + dy} 122 ${heightMm - 5 + dy} T 244 ${heightMm - 5 + dy} T 366 ${heightMm - 5 + dy} T 488 ${heightMm - 5 + dy}" fill="none" stroke="${inkHex}" stroke-width="0.6" stroke-opacity="0.25"/>`).join('')}
+    ${[0, 0.7, 1.4].map((dy) => `<path d="M 0 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy} Q 60 ${heightMm - STAMP_STRIP.reminderBandMm + 1.8 + dy} 122 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy} T 244 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy} T 366 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy} T 488 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy}" fill="none" stroke="${inkHex}" stroke-width="0.6" stroke-opacity="0.25"/>`).join('')}
   </g>
   <rect x="0" y="0" width="${widthMm}" height="24" fill="${inkHex}"/>
   <rect x="2" y="2" width="${widthMm - 4}" height="20" rx="1" fill="none" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.55"/>

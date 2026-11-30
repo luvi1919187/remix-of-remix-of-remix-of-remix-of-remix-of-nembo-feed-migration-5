@@ -6,3 +6,5 @@
 - [x] Replace salon tools with an elegant woman’s face and flowing-hair silhouette, preserving empty circles and matching exports.
 - [x] Add GGS WhatsApp and Instagram contacts outside the stamp circles.
 - [x] Include the requested affectionate reminder to keep the card safe.
+- [x] Make the strip's bottom band tall enough that the keep-the-card text, WhatsApp and Instagram are clearly visible.
+- [x] Verify the WhatsApp number and Instagram handle print fully inside the paper.
