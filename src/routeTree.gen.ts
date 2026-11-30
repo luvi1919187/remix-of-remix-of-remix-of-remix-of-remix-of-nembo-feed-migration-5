@@ -14,6 +14,7 @@ import { Route as BukuTamuGgsRouteImport } from './routes/buku-tamu-ggs'
 import { Route as KasbonGgsRouteImport } from './routes/kasbon-ggs'
 import { Route as MouGgsRouteImport } from './routes/mou-ggs'
 import { Route as PembagianHasilGgsRouteImport } from './routes/pembagian-hasil-ggs'
+import { Route as SopGgsRouteImport } from './routes/sop-ggs'
 import { Route as NempoFeedIndexRouteImport } from './routes/nempo-feed.index'
 import { Route as NempoFeedSplatRouteImport } from './routes/nempo-feed.$'
 
@@ -42,6 +43,11 @@ const PembagianHasilGgsRoute = PembagianHasilGgsRouteImport.update({
   path: '/pembagian-hasil-ggs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SopGgsRoute = SopGgsRouteImport.update({
+  id: '/sop-ggs',
+  path: '/sop-ggs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NempoFeedIndexRoute = NempoFeedIndexRouteImport.update({
   id: '/nempo-feed/',
   path: '/nempo-feed/',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/kasbon-ggs': typeof KasbonGgsRoute
   '/mou-ggs': typeof MouGgsRoute
   '/pembagian-hasil-ggs': typeof PembagianHasilGgsRoute
+  '/sop-ggs': typeof SopGgsRoute
   '/nempo-feed/$': typeof NempoFeedSplatRoute
   '/nempo-feed/': typeof NempoFeedIndexRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/kasbon-ggs': typeof KasbonGgsRoute
   '/mou-ggs': typeof MouGgsRoute
   '/pembagian-hasil-ggs': typeof PembagianHasilGgsRoute
+  '/sop-ggs': typeof SopGgsRoute
   '/nempo-feed/$': typeof NempoFeedSplatRoute
   '/nempo-feed': typeof NempoFeedIndexRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/kasbon-ggs': typeof KasbonGgsRoute
   '/mou-ggs': typeof MouGgsRoute
   '/pembagian-hasil-ggs': typeof PembagianHasilGgsRoute
+  '/sop-ggs': typeof SopGgsRoute
   '/nempo-feed/$': typeof NempoFeedSplatRoute
   '/nempo-feed/': typeof NempoFeedIndexRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/kasbon-ggs'
     | '/mou-ggs'
     | '/pembagian-hasil-ggs'
+    | '/sop-ggs'
     | '/nempo-feed/$'
     | '/nempo-feed/'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/kasbon-ggs'
     | '/mou-ggs'
     | '/pembagian-hasil-ggs'
+    | '/sop-ggs'
     | '/nempo-feed/$'
     | '/nempo-feed'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/kasbon-ggs'
     | '/mou-ggs'
     | '/pembagian-hasil-ggs'
+    | '/sop-ggs'
     | '/nempo-feed/$'
     | '/nempo-feed/'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   KasbonGgsRoute: typeof KasbonGgsRoute
   MouGgsRoute: typeof MouGgsRoute
   PembagianHasilGgsRoute: typeof PembagianHasilGgsRoute
+  SopGgsRoute: typeof SopGgsRoute
   NempoFeedSplatRoute: typeof NempoFeedSplatRoute
   NempoFeedIndexRoute: typeof NempoFeedIndexRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PembagianHasilGgsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sop-ggs': {
+      id: '/sop-ggs'
+      path: '/sop-ggs'
+      fullPath: '/sop-ggs'
+      preLoaderRoute: typeof SopGgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nempo-feed/': {
       id: '/nempo-feed/'
       path: '/nempo-feed'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   KasbonGgsRoute: KasbonGgsRoute,
   MouGgsRoute: MouGgsRoute,
   PembagianHasilGgsRoute: PembagianHasilGgsRoute,
+  SopGgsRoute: SopGgsRoute,
   NempoFeedSplatRoute: NempoFeedSplatRoute,
   NempoFeedIndexRoute: NempoFeedIndexRoute,
 }
