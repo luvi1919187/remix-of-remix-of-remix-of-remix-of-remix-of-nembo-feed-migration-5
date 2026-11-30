@@ -1,4 +1,4 @@
-import floralBouquet from '@/assets/ggs-beauty-floral-bouquet.png?inline';
+import salonTools from '@/assets/ggs-beauty-salon-tools.png?inline';
 
 export type StampInkId = 'magenta' | 'navy' | 'black';
 
@@ -115,8 +115,16 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   const cy = stripStampCenterY(variant);
   const rightEdge = widthMm - STAMP_STRIP.marginMm;
 
-  const floralImage = (x: number, y: number, width: number, height: number, fit = 'slice', opacity = 1) =>
-    `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="0 0 1536 512" preserveAspectRatio="xMidYMid ${fit}" opacity="${opacity}"><use href="#ggs-beauty-bouquet"/></svg>`;
+  const salonImage = (x: number, y: number, size: number) =>
+    `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 1024 1024"><use href="#ggs-beauty-tools"/></svg>`;
+
+  const salonMotif = `<g fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="3" cy="12" r="2"/><circle cx="8" cy="12" r="2"/>
+    <path d="M 4 10 L 11 1 M 7 10 L 1 1"/>
+    <rect x="18" y="2" width="3" height="12" rx="1"/>
+    <path d="M 21 3 H 26 M 21 5 H 26 M 21 7 H 26 M 21 9 H 26 M 21 11 H 26 M 21 13 H 26"/>
+    <path d="M 34 4 Q 39 0 44 4 M 34 4 L 34 9 Q 39 13 44 9 L 44 4 M 38 12 L 38 17 L 41 17 L 41 11 M 34 6 L 30 5 L 30 9 L 34 8"/>
+  </g>`;
 
   const cutMarks = STAMP_STRIP_CELLS.slice(0, -1)
     .map((cell) => {
@@ -136,9 +144,9 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   const band =
     variant === 'banded'
       ? `<defs>
-    <image id="ggs-beauty-bouquet" href="${floralBouquet}" width="1536" height="512"/>
-    <pattern id="ggs-beauty-lattice" width="8" height="8" patternUnits="userSpaceOnUse">
-      <path d="M 0 4 L 4 0 L 8 4 L 4 8 Z" fill="none" stroke="${inkHex}" stroke-width="0.15" stroke-opacity="0.12"/>
+    <image id="ggs-beauty-tools" href="${salonTools}" width="1024" height="1024"/>
+    <pattern id="ggs-beauty-salon-pattern" width="32" height="16" patternUnits="userSpaceOnUse">
+      <g transform="translate(2 2) scale(0.5)" color="${inkHex}" opacity="0.16">${salonMotif}</g>
     </pattern>
     <mask id="ggs-beauty-exterior">
       <rect width="${widthMm}" height="${heightMm}" fill="#ffffff"/>
@@ -146,17 +154,18 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
     </mask>
   </defs>
   <rect width="${widthMm}" height="${heightMm}" fill="${inkHex}" fill-opacity="0.09"/>
-  <rect width="${widthMm}" height="${heightMm}" fill="url(#ggs-beauty-lattice)"/>
+  <rect width="${widthMm}" height="${heightMm}" fill="url(#ggs-beauty-salon-pattern)"/>
   <g mask="url(#ggs-beauty-exterior)">
-    ${[-22, 98, 218, 338, 458].map((x) => floralImage(x, 36, 100, 44, 'slice', 0.7)).join('')}
+    ${[0, 2, 4].map((dy) => `<path d="M 0 ${heightMm - 5 + dy} Q 60 ${heightMm - 20 + dy} 122 ${heightMm - 5 + dy} T 244 ${heightMm - 5 + dy} T 366 ${heightMm - 5 + dy} T 488 ${heightMm - 5 + dy}" fill="none" stroke="${inkHex}" stroke-width="0.6" stroke-opacity="0.25"/>`).join('')}
   </g>
   <rect x="0" y="0" width="${widthMm}" height="24" fill="${inkHex}"/>
   <rect x="2" y="2" width="${widthMm - 4}" height="20" rx="1" fill="none" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.55"/>
-  ${floralImage(-23, -1, 68, 27)}
-  ${floralImage(157, -2, 169, 28, 'meet')}
-  ${floralImage(473, -1, 68, 27)}
-  <text x="46" y="14.5" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.brand)}</text>
-  <text x="46" y="21" font-family="Arial, sans-serif" font-size="3" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.subtitle)}</text>
+  ${salonImage(5, 1.5, 21)}
+  ${salonImage(232, 1.5, 21)}
+  <g transform="translate(168 5) scale(0.8)" color="#ffffff" opacity="0.65">${salonMotif}</g>
+  <g transform="translate(279 5) scale(0.8)" color="#ffffff" opacity="0.65">${salonMotif}</g>
+  <text x="32" y="14.5" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.brand)}</text>
+  <text x="32" y="21" font-family="Arial, sans-serif" font-size="3" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.subtitle)}</text>
   <text x="${rightEdge - 18}" y="9" text-anchor="end" font-family="Arial, sans-serif" font-size="3.5" font-weight="700" fill="#ffffff">SETELAH ${GGS_BEAUTY_CARD.visitsRequired}× KUNJUNGAN</text>
   <text x="${rightEdge - 18}" y="18.5" text-anchor="end" font-family="Georgia, serif" font-size="7.5" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.reward)}</text>`
       : '';
