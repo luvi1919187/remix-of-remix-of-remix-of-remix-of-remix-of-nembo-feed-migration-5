@@ -15,4 +15,5 @@
 - [x] Use separate men’s WhatsApp and Instagram contacts; verify preview and exports.
 
 - [x] Add gold highlights to the revised male silhouette, matching the women’s artwork.
-- [ ] Samakan merek GGS di kartu cewek dan cowok; kontak tetap beda.
+- [x] Batalkan perubahan merek kartu: pengguna menjelaskan bahwa yang dimaksud adalah artifact MOU terpisah.
+- [ ] Buat artifact MOU GGS baru dalam PDF A4 berdasarkan empat halaman contoh, dengan logo GGS cewek dan header/footer elegan; periksa seluruh halaman.
