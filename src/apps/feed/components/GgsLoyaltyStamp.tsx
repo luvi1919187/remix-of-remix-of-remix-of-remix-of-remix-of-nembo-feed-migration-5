@@ -23,12 +23,14 @@ const STRIP_VARIANTS: readonly { id: StampStripVariant; label: string; note: str
 
 export function GgsLoyaltyStamp() {
   const [inkId, setInkId] = useState<StampInkId>('magenta');
-  const [variant, setVariant] = useState<StampStripVariant>('plain');
+  const [variant, setVariant] = useState<StampStripVariant>('banded');
   const [isExportingPng, setIsExportingPng] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
 
   const activeInk =
-    STAMP_INK_PRESETS.find((preset) => preset.id === inkId) ?? STAMP_INK_PRESETS[0]!;
+    STAMP_INK_PRESETS.find((preset) => preset.id === inkId) ?? {
+      id: 'magenta', label: 'Magenta GGS', hex: '#b81559', note: 'Warna khas GGS',
+    };
 
   const stripSize = STAMP_STRIP_SIZES[variant];
   const stripPx = useMemo(() => stripExportPx(variant), [variant]);
@@ -139,12 +141,12 @@ export function GgsLoyaltyStamp() {
   return (
     <section className="ggst-root" aria-label="Kertas panjang berisi 10 bulatan stempel">
       <header className="ggst-header">
-        <p className="ggst-eyebrow">GGS BEAUTY &amp; GROOMING · KARTU STEMPEL PELANGGAN</p>
+        <p className="ggst-eyebrow">KARTU STEMPEL PELANGGAN · KHUSUS CEWEK</p>
         <h1 className="ggst-title">
-          Kertas Panjang · 10 Bulatan Stempel Ø 4,5 cm
+          GGS Beauty · 10 Bulatan Stempel Ø 4,5 cm
         </h1>
         <p className="ggst-meta">
-          Datang 10× gratis creambath (cewek) · gratis cukur (cowok)
+          Datang 10× gratis creambath
         </p>
       </header>
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   GGS_LOYALTY_STAMP,
+  GGS_BEAUTY_CARD,
   STAMP_STRIP,
   STAMP_STRIP_CELLS,
   STAMP_STRIP_SIZES,
@@ -12,6 +13,7 @@ import {
   buildStampStripSvg,
   stripExportPx,
   stripStampCenterY,
+  stripStampLabelY,
 } from './ggs-loyalty-stamp';
 
 describe('GGS 10-stamp round loyalty stamp spec', () => {
@@ -54,13 +56,16 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
   it('places 10 non-overlapping Ø 45 mm circles inside the paper with a 5 mm margin', () => {
     expect(STAMP_STRIP_CELLS).toHaveLength(10);
     expect(STAMP_STRIP_CELLS.map((c) => c.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect(STAMP_STRIP_CELLS[0]!.offsetX).toBe(27.5);
-    const last = STAMP_STRIP_CELLS[STAMP_STRIP_CELLS.length - 1]!;
+    expect(STAMP_STRIP_CELLS[0]?.offsetX).toBe(27.5);
+    const last = STAMP_STRIP_CELLS[STAMP_STRIP_CELLS.length - 1];
+    if (!last) throw new Error('Missing last stamp circle');
     expect(last.offsetX + STAMP_STRIP.diameterMm / 2).toBe(STRIP_LENGTH_MM - STAMP_STRIP.marginMm);
     const radii = STAMP_STRIP_CELLS.map((c) => c.offsetX + STAMP_STRIP.diameterMm / 2);
     expect(radii[0]).toBeGreaterThanOrEqual(STAMP_STRIP.marginMm);
     STAMP_STRIP_CELLS.slice(1).forEach((cell, i) => {
-      const gap = cell.offsetX - STAMP_STRIP_CELLS[i]!.offsetX - STAMP_STRIP.diameterMm;
+      const previous = STAMP_STRIP_CELLS[i];
+      if (!previous) throw new Error('Missing previous stamp circle');
+      const gap = cell.offsetX - previous.offsetX - STAMP_STRIP.diameterMm;
       expect(gap).toBe(STAMP_STRIP.gapMm);
     });
   });
@@ -74,26 +79,37 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
     });
   });
 
+  it('keeps visit labels outside the entire 45 mm stamping area in both models', () => {
+    for (const variant of ['plain', 'banded'] as const) {
+      const circleTop = stripStampCenterY(variant) - 45 / 2;
+      const labelBaseline = stripStampLabelY(variant);
+      expect(labelBaseline).toBeLessThan(circleTop);
+      expect(circleTop - labelBaseline).toBe(2);
+      expect(labelBaseline - 2.5).toBeGreaterThanOrEqual(0);
+    }
+  });
+
   it('exports the plain strip as a 487 mm × 55 mm SVG holding all ten numbered circles', () => {
     const svg = buildStampStripSvg('#111111', 'plain');
     expect(svg).toContain('width="487mm"');
     expect(svg).toContain('height="55mm"');
     STAMP_STRIP_CELLS.forEach((cell) => {
-      expect(svg).toContain(`id="ggss${cell.number}-top"`);
       expect(svg).toContain(`>${cell.number}</text>`);
     });
-    expect(svg).toContain('GRATIS CREAMBATH • CUKUR');
-    expect(svg).toContain('GGS BEAUTY &amp; GROOMING');
     expect(svg).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;|#)/);
   });
 
-  it('puts the brand and both rewards in the titled strip without changing its length', () => {
+  it('puts the women’s brand and reward in the titled strip without changing its length', () => {
     const svg = buildStampStripSvg('#b81559', 'banded');
     expect(svg).toContain('width="487mm"');
     expect(svg).toContain('height="80mm"');
-    expect(svg).toContain('DATANG 10× GRATIS:');
-    expect(svg).toContain('CEWEK • GRATIS CREAMBATH');
-    expect(svg).toContain('COWOK • GRATIS CUKUR');
+    expect(svg).toContain('GGS Beauty');
+    expect(svg).toContain('GRATIS CREAMBATH');
+  });
+
+  it('awards women a free creambath after ten visits', () => {
+    expect(GGS_BEAUTY_CARD.visitsRequired).toBe(10);
+    expect(GGS_BEAUTY_CARD.reward).toBe('GRATIS CREAMBATH');
   });
 
   it('renders the strip at 300 DPI print resolution', () => {

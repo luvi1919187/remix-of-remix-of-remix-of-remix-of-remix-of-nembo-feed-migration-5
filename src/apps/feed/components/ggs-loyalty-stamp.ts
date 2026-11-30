@@ -43,6 +43,13 @@ export const STAMP_SLOTS = Array.from({ length: GGS_LOYALTY_STAMP.stampCount }, 
 
 export type StampStripVariant = 'plain' | 'banded';
 
+export const GGS_BEAUTY_CARD = {
+  brand: 'GGS Beauty',
+  subtitle: 'KARTU LANGGANAN • KHUSUS CEWEK',
+  visitsRequired: 10,
+  reward: 'GRATIS CREAMBATH',
+} as const;
+
 export const STAMP_STRIP = {
   count: 10,
   diameterMm: 45,
@@ -89,6 +96,11 @@ export function stripStampCenterY(variant: StampStripVariant) {
     : STRIP_HEIGHT_PLAIN_MM / 2;
 }
 
+/** Visit labels sit above the full 45 mm stamping area, never inside it. */
+export function stripStampLabelY(variant: StampStripVariant) {
+  return stripStampCenterY(variant) - STAMP_STRIP.diameterMm / 2 - 2;
+}
+
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -108,38 +120,30 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
     })
     .join('\n  ');
 
-  const cells = STAMP_STRIP_CELLS.map((cell) => {
-    const id = `ggss${cell.number}`;
-    const bottomText = cell.isReward
-      ? 'GRATIS CREAMBATH • CUKUR'
-      : 'KUNJUNGAN';
-    return `<g transform="translate(${cell.offsetX} ${cy})">
-    <circle cx="0" cy="0" r="21.4" fill="none" stroke="${inkHex}" stroke-width="${cell.isReward ? 2.6 : 0.9}"/>
-    <circle cx="0" cy="0" r="19.4" fill="none" stroke="${inkHex}" stroke-width="0.3" stroke-dasharray="1.1 1.1"/>
-    <path id="${id}-top" d="M -16.6,0 A 16.6,16.6 0 1,1 16.6,0" fill="none"/>
-    <path id="${id}-bot" d="M -17.4,0 A 17.4,17.4 0 0,0 17.4,0" fill="none"/>
-    <text font-family="'DM Sans', Arial, sans-serif" font-size="2.25" font-weight="800" letter-spacing="0.22" fill="${inkHex}">
-      <textPath href="#${id}-top" startOffset="50%" text-anchor="middle">★ ${escapeXml(GGS_LOYALTY_STAMP.brand)} ★</textPath>
-    </text>
-    <text font-family="'DM Sans', Arial, sans-serif" font-size="2" font-weight="700" letter-spacing="0.18" fill="${inkHex}">
-      <textPath href="#${id}-bot" startOffset="50%" text-anchor="middle">${escapeXml(bottomText)}</textPath>
-    </text>
-    <text x="0" y="0.8" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans', Arial, sans-serif" font-size="10" font-weight="800" fill="${inkHex}">${cell.number}</text>
-  </g>`;
-  }).join('\n  ');
+  const cells = STAMP_STRIP_CELLS.map((cell) => `<g>
+    <circle cx="${cell.offsetX}" cy="${cy}" r="22.25" fill="none" stroke="${inkHex}" stroke-width="0.5"/>
+    <text x="${cell.offsetX}" y="${stripStampLabelY(variant)}" text-anchor="middle" font-family="'DM Sans', Arial, sans-serif" font-size="2.5" font-weight="800" fill="${inkHex}">${cell.number}</text>
+  </g>`).join('\n  ');
 
   const band =
     variant === 'banded'
-      ? `<text x="${STAMP_STRIP.marginMm}" y="11.5" font-family="'DM Sans', Arial, sans-serif" font-size="6" font-weight="800" letter-spacing="0.45" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.brand)}</text>
-  <text x="${STAMP_STRIP.marginMm}" y="18.5" font-family="'DM Sans', Arial, sans-serif" font-size="3.2" font-weight="700" letter-spacing="0.75" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.subtitle)}</text>
-  <text x="${rightEdge}" y="8.5" text-anchor="end" font-family="'DM Sans', Arial, sans-serif" font-size="3.2" font-weight="800" letter-spacing="0.8" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.rewardLead)}</text>
-  <text x="${rightEdge}" y="14.6" text-anchor="end" font-family="'DM Sans', Arial, sans-serif" font-size="4.6" font-weight="800" letter-spacing="0.15" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.femaleReward)}</text>
-  <text x="${rightEdge}" y="20.7" text-anchor="end" font-family="'DM Sans', Arial, sans-serif" font-size="4.6" font-weight="800" letter-spacing="0.15" fill="${inkHex}">${escapeXml(GGS_LOYALTY_STAMP.maleReward)}</text>
-  <line x1="${STAMP_STRIP.marginMm}" y1="27" x2="${rightEdge}" y2="27" stroke="${inkHex}" stroke-width="0.3" stroke-opacity="0.5" stroke-dasharray="2 1.8"/>`
+      ? `<rect x="0" y="0" width="${widthMm}" height="23" fill="${inkHex}" fill-opacity="0.07"/>
+  <text x="12" y="13" font-family="Georgia, serif" font-size="10" font-style="italic" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.brand)}</text>
+  <text x="12" y="20" font-family="Arial, sans-serif" font-size="3" font-weight="700" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.subtitle)}</text>
+  <g fill="none" stroke="${inkHex}" stroke-width="0.35" stroke-opacity="0.65">
+    <path d="M 182 12 H 227 M 259 12 H 305"/>
+    ${[233, 243, 253].map((cx) => `<g transform="translate(${cx} 12)">
+      ${[0, 60, 120].map((angle) => `<ellipse rx="1.5" ry="4.5" transform="rotate(${angle})"/>`).join('')}
+      <circle r="0.8"/>
+    </g>`).join('')}
+  </g>
+  <text x="${rightEdge - 7}" y="9" text-anchor="end" font-family="Arial, sans-serif" font-size="3.5" font-weight="700" fill="${inkHex}">SETELAH ${GGS_BEAUTY_CARD.visitsRequired}× KUNJUNGAN</text>
+  <text x="${rightEdge - 7}" y="18.5" text-anchor="end" font-family="Georgia, serif" font-size="7" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.reward)}</text>
+  <line x1="${STAMP_STRIP.marginMm}" y1="24" x2="${rightEdge}" y2="24" stroke="${inkHex}" stroke-width="0.3" stroke-opacity="0.5" stroke-dasharray="2 1.8"/>`
       : '';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${widthMm}mm" height="${heightMm}mm" viewBox="0 0 ${widthMm} ${heightMm}" role="img" aria-label="Kertas panjang ${widthMm} mm × ${heightMm} mm berisi ${STAMP_STRIP.count} bulatan stempel berdiameter 45 mm GGS Beauty &amp; Grooming">
+<svg xmlns="http://www.w3.org/2000/svg" width="${widthMm}mm" height="${heightMm}mm" viewBox="0 0 ${widthMm} ${heightMm}" role="img" aria-label="Kartu GGS Beauty ${widthMm} mm × ${heightMm} mm berisi ${STAMP_STRIP.count} bulatan kosong berdiameter 45 mm">
   <rect x="0" y="0" width="${widthMm}" height="${heightMm}" fill="#ffffff"/>
   ${band}
   ${cutMarks}
