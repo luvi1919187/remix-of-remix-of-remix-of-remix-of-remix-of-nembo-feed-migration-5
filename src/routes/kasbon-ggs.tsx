@@ -19,10 +19,10 @@ function KasbonPage() {
     <main className="min-h-screen bg-background px-3 py-5 text-foreground sm:px-6" aria-label="Daftar kasbon karyawan GGS">
       <header className="mx-auto mb-5 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
         <div><h1 className="font-serif text-2xl font-bold">Daftar Kasbon Karyawan GGS</h1><p className="mt-1 text-sm text-muted-foreground">Peminjaman uang · A4 · 1 halaman</p></div>
-        <Button asChild><a href="/downloads/kasbon-ggs-a4.pdf?v=3" download="Daftar-Kasbon-Karyawan-GGS-A4.pdf"><Download className="size-4" />Unduh PDF A4</a></Button>
+        <Button asChild><a href="/downloads/kasbon-ggs-a4.pdf?v=4" download="Daftar-Kasbon-Karyawan-GGS-A4.pdf"><Download className="size-4" />Unduh PDF A4</a></Button>
       </header>
       <div className="mx-auto max-w-3xl">
-        <img src="/kasbon-ggs/page-1.png?v=3" alt="Daftar kasbon karyawan GGS" width="1985" height="2807" fetchPriority="high" className="block h-auto w-full border border-border" />
+        <img src="/kasbon-ggs/page-1.png?v=4" alt="Daftar kasbon karyawan GGS" width="1985" height="2807" fetchPriority="high" className="block h-auto w-full border border-border" />
       </div>
     </main>
   );
