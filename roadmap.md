@@ -19,3 +19,4 @@
 - [x] Buat artifact MOU GGS baru dalam PDF A4 berdasarkan empat halaman contoh, dengan logo GGS cewek dan header/footer elegan; periksa seluruh halaman.
 - [x] Masukkan MOU ke pratinjau melalui tab MOU GGS, navigasi empat halaman dan unduh PDF A4.
 - [x] Pisahkan MOU sebagai artifact PDF tersendiri dan hapus integrasinya dari desain feed sesuai koreksi pengguna.
+- [x] Tambahkan /mou-ggs di daftar halaman pratinjau, terpisah dari feed, lalu verifikasi navigasi dan unduhan PDF.
