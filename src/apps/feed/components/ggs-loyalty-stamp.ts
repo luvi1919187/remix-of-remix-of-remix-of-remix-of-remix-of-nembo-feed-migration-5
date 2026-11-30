@@ -52,7 +52,6 @@ export const GGS_BEAUTY_CARD = {
   reward: 'GRATIS CREAMBATH',
   whatsapp: '0823-4277-7723',
   instagram: '@ggsbeauty.hair.co',
-  reminder: 'Jangan sampai hilang ya, disimpan yang bagus sayangku.',
 } as const;
 
 export const STAMP_STRIP = {
@@ -61,7 +60,6 @@ export const STAMP_STRIP = {
   gapMm: 3,
   marginMm: 5,
   bandMm: 25,
-  reminderBandMm: 12,
   exportDpi: 300,
 } as const;
 
@@ -74,12 +72,12 @@ export const STRIP_LENGTH_MM =
 /** 5 + 45 + 5 = 55 mm */
 export const STRIP_HEIGHT_PLAIN_MM = STAMP_STRIP.diameterMm + STAMP_STRIP.marginMm * 2;
 
-/** 25 + 5 + 45 + 12 = 87 mm */
+/** 25 + 5 + 45 + 5 = 80 mm */
 export const STRIP_HEIGHT_BANDED_MM =
   STAMP_STRIP.bandMm +
   STAMP_STRIP.marginMm +
   STAMP_STRIP.diameterMm +
-  STAMP_STRIP.reminderBandMm;
+  STAMP_STRIP.marginMm;
 
 export const STAMP_STRIP_SIZES: Record<StampStripVariant, { widthMm: number; heightMm: number }> = {
   plain: { widthMm: STRIP_LENGTH_MM, heightMm: STRIP_HEIGHT_PLAIN_MM },
@@ -113,32 +111,6 @@ export function stripStampLabelY(variant: StampStripVariant) {
 
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/** Small solid heart used as the reminder line's ornament. */
-const heartPath = (cx: number, cy: number, s: number) =>
-  `M ${cx} ${cy + s * 0.42} C ${cx - s * 0.62} ${cy - s * 0.1} ${cx - s * 0.5} ${cy - s * 0.68} ${cx} ${cy - s * 0.24} C ${cx + s * 0.5} ${cy - s * 0.68} ${cx + s * 0.62} ${cy - s * 0.1} ${cx} ${cy + s * 0.42} Z`;
-
-/**
- * The owner's keep-the-card message, set as an ornamented footer line inside the
- * bottom margin of the titled strip: it stays clear of every 45 mm stamping area
- * and of the paper's cut edge.
- */
-function buildReminderMarkup(inkHex: string, widthMm: number, heightMm: number) {
-  const bandTop = heightMm - STAMP_STRIP.reminderBandMm;
-  const baseline = bandTop + 8.5;
-  const midY = baseline - 1.1;
-  const centre = widthMm / 2;
-  const textHalf = 42;
-  const ruleStart = centre - textHalf - 12;
-  const ruleEnd = centre + textHalf + 12;
-  return `<g>
-    <line x1="${ruleStart}" y1="${midY}" x2="${centre - textHalf - 4}" y2="${midY}" stroke="${inkHex}" stroke-width="0.25" stroke-opacity="0.45"/>
-    <line x1="${centre + textHalf + 4}" y1="${midY}" x2="${ruleEnd}" y2="${midY}" stroke="${inkHex}" stroke-width="0.25" stroke-opacity="0.45"/>
-    <path d="${heartPath(ruleStart - 2.6, midY, 1.9)}" fill="${inkHex}" fill-opacity="0.8"/>
-    <path d="${heartPath(ruleEnd + 2.6, midY, 1.9)}" fill="${inkHex}" fill-opacity="0.8"/>
-    <text x="${centre}" y="${baseline}" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="3.2" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.reminder)}</text>
-  </g>`;
-}
 
 /**
  * Builds a print-ready vector SVG of the long strip of paper carrying ten Ø 45 mm
@@ -182,28 +154,26 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   <rect width="${widthMm}" height="${heightMm}" fill="${inkHex}" fill-opacity="0.09"/>
   <rect width="${widthMm}" height="${heightMm}" fill="url(#ggs-beauty-salon-pattern)"/>
   <g mask="url(#ggs-beauty-exterior)">
-    ${[0, 0.7, 1.4].map((dy) => `<path d="M 0 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy} Q 60 ${heightMm - STAMP_STRIP.reminderBandMm + 1.8 + dy} 122 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy} T 244 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy} T 366 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy} T 488 ${heightMm - STAMP_STRIP.reminderBandMm + 4 + dy}" fill="none" stroke="${inkHex}" stroke-width="0.6" stroke-opacity="0.25"/>`).join('')}
+    ${[0, 0.5, 1].map((dy) => `<path d="M 0 ${heightMm - 2.6 + dy} Q 60 ${heightMm - 4 + dy} 122 ${heightMm - 2.6 + dy} T 244 ${heightMm - 2.6 + dy} T 366 ${heightMm - 2.6 + dy} T 488 ${heightMm - 2.6 + dy}" fill="none" stroke="${inkHex}" stroke-width="0.6" stroke-opacity="0.25"/>`).join('')}
   </g>
   <rect x="0" y="0" width="${widthMm}" height="24" fill="${inkHex}"/>
   <rect x="2" y="2" width="${widthMm - 4}" height="20" rx="1" fill="none" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.55"/>
   ${silhouetteImage(4, 0.5, 23)}
   ${silhouetteImage(290, 0.5, 23)}
   <path d="M 153 5 V 19 M 329 5 V 19" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.4"/>
-  <g transform="translate(166 5)" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(166 12.3) scale(0.45)" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
     <path d="M 1 0 H 2.5 L 3.5 2 L 2.5 3 Q 3.5 5 5 5.5 L 6 4.5 L 8 5.5 V 7 Q 1 8 0 1 Z"/>
   </g>
-  <text x="178" y="11" font-family="Arial, sans-serif" font-size="4" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.whatsapp)}</text>
-  <g transform="translate(166 14)" fill="none" stroke="#ffffff" stroke-width="0.5">
+  <text x="171.5" y="15.5" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.whatsapp)}</text>
+  <g transform="translate(201 12.6) scale(0.5)" fill="none" stroke="#ffffff" stroke-width="1">
     <rect width="7" height="7" rx="2"/><circle cx="3.5" cy="3.5" r="1.7"/><circle cx="5.6" cy="1.4" r="0.3"/>
   </g>
-  <text x="178" y="20" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.instagram)}</text>
+  <text x="206.5" y="15.5" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.instagram)}</text>
   <text x="32" y="14.5" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.brand)}</text>
   <text x="32" y="21" font-family="Arial, sans-serif" font-size="3" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.subtitle)}</text>
   <text x="${rightEdge - 18}" y="9" text-anchor="end" font-family="Arial, sans-serif" font-size="3.5" font-weight="700" fill="#ffffff">SETELAH ${GGS_BEAUTY_CARD.visitsRequired}× KUNJUNGAN</text>
   <text x="${rightEdge - 18}" y="18.5" text-anchor="end" font-family="Georgia, serif" font-size="7.5" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.reward)}</text>`
       : '';
-
-  const reminder = variant === 'banded' ? buildReminderMarkup(inkHex, widthMm, heightMm) : '';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${widthMm}mm" height="${heightMm}mm" viewBox="0 0 ${widthMm} ${heightMm}" role="img" aria-label="Kartu GGS Beauty ${widthMm} mm × ${heightMm} mm berisi ${STAMP_STRIP.count} bulatan kosong berdiameter 45 mm">
@@ -211,7 +181,6 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   ${band}
   ${cutMarks}
   ${cells}
-  ${reminder}
 </svg>`;
 }
 

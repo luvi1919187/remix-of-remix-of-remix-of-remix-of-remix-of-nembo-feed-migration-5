@@ -48,9 +48,9 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
     expect(STAMP_STRIP_SIZES.plain).toEqual({ widthMm: 487, heightMm: 55 });
   });
 
-  it('makes the titled strip exactly 487 mm long and 87 mm tall', () => {
-    expect(STRIP_HEIGHT_BANDED_MM).toBe(87);
-    expect(STAMP_STRIP_SIZES.banded).toEqual({ widthMm: 487, heightMm: 87 });
+  it('makes the titled strip exactly 487 mm long and 80 mm tall', () => {
+    expect(STRIP_HEIGHT_BANDED_MM).toBe(80);
+    expect(STAMP_STRIP_SIZES.banded).toEqual({ widthMm: 487, heightMm: 80 });
   });
 
   it('places 10 non-overlapping Ø 45 mm circles inside the paper with a 5 mm margin', () => {
@@ -102,19 +102,25 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
   it('puts the women’s brand and reward in the titled strip without changing its length', () => {
     const svg = buildStampStripSvg('#b81559', 'banded');
     expect(svg).toContain('width="487mm"');
-    expect(svg).toContain('height="87mm"');
+    expect(svg).toContain('height="80mm"');
     expect(svg).toContain('GGS Beauty');
     expect(svg).toContain('GRATIS CREAMBATH');
   });
 
-  it('keeps the keep-the-card message inside its own bottom band, clear of every circle', () => {
+  it('prints the WhatsApp number and the Instagram handle on one single line', () => {
     const svg = buildStampStripSvg('#b81559', 'banded');
-    const match = svg.match(/<text x="[\d.]+" y="([\d.]+)"[^>]*>Jangan sampai hilang[^<]*<\/text>/);
-    if (!match) throw new Error('Reminder line missing from the titled strip');
-    const baseline = Number(match[1]);
-    const circleBottom = stripStampCenterY('banded') + 23.2;
-    expect(baseline).toBeGreaterThan(circleBottom);
-    expect(baseline).toBeLessThan(STRIP_HEIGHT_BANDED_MM - 2);
+    const wa = svg.match(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>0823-4277-7723<\/text>/);
+    const ig = svg.match(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>@ggsbeauty\.hair\.co<\/text>/);
+    if (!wa || !ig) throw new Error('A contact line is missing from the titled strip');
+    expect(wa[2]).toBe(ig[2]);
+    expect(Number(wa[2])).toBe(15.5);
+    expect(Number(ig[1])).toBeGreaterThan(Number(wa[1]));
+  });
+
+  it('keeps the keep-the-card message off the strip entirely', () => {
+    const svg = buildStampStripSvg('#b81559', 'banded');
+    expect(svg).not.toContain('sayangku');
+    expect(svg).not.toContain('Jangan sampai hilang');
     expect(buildStampStripSvg('#b81559', 'plain')).not.toContain('sayangku');
   });
 
@@ -126,6 +132,6 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
   it('renders the strip at 300 DPI print resolution', () => {
     expect(STAMP_STRIP.exportDpi).toBe(300);
     expect(stripExportPx('plain')).toEqual({ width: 5752, height: 650 });
-    expect(stripExportPx('banded')).toEqual({ width: 5752, height: 1028 });
+    expect(stripExportPx('banded')).toEqual({ width: 5752, height: 945 });
   });
 });

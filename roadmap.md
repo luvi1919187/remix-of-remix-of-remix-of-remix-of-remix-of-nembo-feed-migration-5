@@ -8,3 +8,5 @@
 - [x] Include the requested affectionate reminder to keep the card safe.
 - [x] Make the strip's bottom band tall enough that the keep-the-card text, WhatsApp and Instagram are clearly visible.
 - [x] Verify the WhatsApp number and Instagram handle print fully inside the paper.
+- [x] Drop the keep-the-card text from the bottom of the strip and shrink the strip back to a plain bottom margin.
+- [x] Put WhatsApp and Instagram on one line with small logos, then verify both fit without touching anything.
