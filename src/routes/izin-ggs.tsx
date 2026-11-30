@@ -19,10 +19,10 @@ function IzinPage() {
     <main className="min-h-screen bg-background px-3 py-5 text-foreground sm:px-6" aria-label="Daftar izin tidak masuk GGS">
       <header className="mx-auto mb-5 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
         <div><h1 className="font-serif text-2xl font-bold">Daftar Izin Tidak Masuk GGS</h1><p className="mt-1 text-sm text-muted-foreground">Ketidakhadiran karyawan · A4 · 1 halaman</p></div>
-        <Button asChild><a href="/downloads/izin-ggs-a4.pdf?v=1" download="Daftar-Izin-Tidak-Masuk-GGS-A4.pdf"><Download className="size-4" />Unduh PDF A4</a></Button>
+        <Button asChild><a href="/downloads/izin-ggs-a4.pdf?v=10" download="Daftar-Izin-Tidak-Masuk-GGS-A4.pdf"><Download className="size-4" />Unduh PDF A4</a></Button>
       </header>
       <div className="mx-auto max-w-3xl">
-        <img src="/izin-ggs/page-1.png?v=1" alt="Daftar izin tidak masuk GGS" width="1985" height="2807" fetchPriority="high" className="block h-auto w-full border border-border" />
+        <img src="/izin-ggs/page-1.png?v=10" alt="Daftar izin tidak masuk GGS" width="1985" height="2807" fetchPriority="high" className="block h-auto w-full border border-border" />
       </div>
     </main>
   );
