@@ -1,4 +1,4 @@
-import salonTools from '@/assets/ggs-beauty-salon-tools.png?inline';
+import hairSilhouette from '@/assets/ggs-beauty-woman-hair-silhouette.png?inline';
 
 export type StampInkId = 'magenta' | 'navy' | 'black';
 
@@ -50,6 +50,9 @@ export const GGS_BEAUTY_CARD = {
   subtitle: 'KARTU LANGGANAN • KHUSUS CEWEK',
   visitsRequired: 10,
   reward: 'GRATIS CREAMBATH',
+  whatsapp: '0823-4277-7723',
+  instagram: '@ggsbeauty.hair.co',
+  reminder: 'Jangan sampai hilang ya, disimpan yang bagus sayangku.',
 } as const;
 
 export const STAMP_STRIP = {
@@ -115,16 +118,8 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   const cy = stripStampCenterY(variant);
   const rightEdge = widthMm - STAMP_STRIP.marginMm;
 
-  const salonImage = (x: number, y: number, size: number) =>
-    `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 1024 1024"><use href="#ggs-beauty-tools"/></svg>`;
-
-  const salonMotif = `<g fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="3" cy="12" r="2"/><circle cx="8" cy="12" r="2"/>
-    <path d="M 4 10 L 11 1 M 7 10 L 1 1"/>
-    <rect x="18" y="2" width="3" height="12" rx="1"/>
-    <path d="M 21 3 H 26 M 21 5 H 26 M 21 7 H 26 M 21 9 H 26 M 21 11 H 26 M 21 13 H 26"/>
-    <path d="M 34 4 Q 39 0 44 4 M 34 4 L 34 9 Q 39 13 44 9 L 44 4 M 38 12 L 38 17 L 41 17 L 41 11 M 34 6 L 30 5 L 30 9 L 34 8"/>
-  </g>`;
+  const silhouetteImage = (x: number, y: number, size: number) =>
+    `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 1024 1024"><use href="#ggs-beauty-hair"/></svg>`;
 
   const cutMarks = STAMP_STRIP_CELLS.slice(0, -1)
     .map((cell) => {
@@ -144,9 +139,9 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   const band =
     variant === 'banded'
       ? `<defs>
-    <image id="ggs-beauty-tools" href="${salonTools}" width="1024" height="1024"/>
+    <image id="ggs-beauty-hair" href="${hairSilhouette}" width="1024" height="1024"/>
     <pattern id="ggs-beauty-salon-pattern" width="32" height="16" patternUnits="userSpaceOnUse">
-      <g transform="translate(2 2) scale(0.5)" color="${inkHex}" opacity="0.16">${salonMotif}</g>
+      <path d="M -8 16 Q 0 -4 8 8 T 24 8 T 40 8 M -6 16 Q 2 -2 10 10 T 26 10 T 42 10" fill="none" stroke="${inkHex}" stroke-width="0.2" stroke-opacity="0.1"/>
     </pattern>
     <mask id="ggs-beauty-exterior">
       <rect width="${widthMm}" height="${heightMm}" fill="#ffffff"/>
@@ -160,15 +155,26 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   </g>
   <rect x="0" y="0" width="${widthMm}" height="24" fill="${inkHex}"/>
   <rect x="2" y="2" width="${widthMm - 4}" height="20" rx="1" fill="none" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.55"/>
-  ${salonImage(5, 1.5, 21)}
-  ${salonImage(232, 1.5, 21)}
-  <g transform="translate(168 5) scale(0.8)" color="#ffffff" opacity="0.65">${salonMotif}</g>
-  <g transform="translate(279 5) scale(0.8)" color="#ffffff" opacity="0.65">${salonMotif}</g>
+  ${silhouetteImage(4, 0.5, 23)}
+  ${silhouetteImage(290, 0.5, 23)}
+  <path d="M 153 5 V 19 M 329 5 V 19" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.4"/>
+  <g transform="translate(166 5)" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1 0 H 2.5 L 3.5 2 L 2.5 3 Q 3.5 5 5 5.5 L 6 4.5 L 8 5.5 V 7 Q 1 8 0 1 Z"/>
+  </g>
+  <text x="178" y="11" font-family="Arial, sans-serif" font-size="4" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.whatsapp)}</text>
+  <g transform="translate(166 14)" fill="none" stroke="#ffffff" stroke-width="0.5">
+    <rect width="7" height="7" rx="2"/><circle cx="3.5" cy="3.5" r="1.7"/><circle cx="5.6" cy="1.4" r="0.3"/>
+  </g>
+  <text x="178" y="20" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.instagram)}</text>
   <text x="32" y="14.5" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.brand)}</text>
   <text x="32" y="21" font-family="Arial, sans-serif" font-size="3" font-weight="700" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.subtitle)}</text>
   <text x="${rightEdge - 18}" y="9" text-anchor="end" font-family="Arial, sans-serif" font-size="3.5" font-weight="700" fill="#ffffff">SETELAH ${GGS_BEAUTY_CARD.visitsRequired}× KUNJUNGAN</text>
   <text x="${rightEdge - 18}" y="18.5" text-anchor="end" font-family="Georgia, serif" font-size="7.5" fill="#ffffff">${escapeXml(GGS_BEAUTY_CARD.reward)}</text>`
       : '';
+
+  const reminder = variant === 'banded'
+    ? `<text x="${widthMm / 2}" y="79" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="3" fill="${inkHex}">${escapeXml(GGS_BEAUTY_CARD.reminder)}</text>`
+    : '';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${widthMm}mm" height="${heightMm}mm" viewBox="0 0 ${widthMm} ${heightMm}" role="img" aria-label="Kartu GGS Beauty ${widthMm} mm × ${heightMm} mm berisi ${STAMP_STRIP.count} bulatan kosong berdiameter 45 mm">
@@ -176,6 +182,7 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
   ${band}
   ${cutMarks}
   ${cells}
+  ${reminder}
 </svg>`;
 }
 

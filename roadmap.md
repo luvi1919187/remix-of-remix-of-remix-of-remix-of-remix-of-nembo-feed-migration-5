@@ -3,3 +3,6 @@
 - [x] Add an outer GGS Beauty design for women with the free-creambath reward.
 - [x] Enrich the exterior with floral artwork and a more expressive frame while preserving blank stamp areas.
 - [x] Replace floral decoration with precisely aligned salon and hair-care artwork, then verify print exports.
+- [x] Replace salon tools with an elegant woman’s face and flowing-hair silhouette, preserving empty circles and matching exports.
+- [x] Add GGS WhatsApp and Instagram contacts outside the stamp circles.
+- [x] Include the requested affectionate reminder to keep the card safe.
