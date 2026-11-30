@@ -28,3 +28,4 @@
 - [x] Logo di kepala MOU presisi di dalam pita, tidak melewati batas.
 - [x] Buat PDF A4 lembar pembagian hasil GGS (isi nama, layanan, persen, dapatnya) dengan header/footer MOU.
 - [x] Tambah halaman /pembagian-hasil-ggs dengan pratinjau dan tombol unduh PDF A4.
+- [x] Lembar pembagian hasil: Nama Karyawan dipindah ke atas tabel.

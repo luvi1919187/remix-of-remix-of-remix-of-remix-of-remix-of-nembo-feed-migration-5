@@ -21,7 +21,7 @@ MUTED = HexColor('#6F6570'); LINE = HexColor('#DCCBD3'); PALE = HexColor('#FBF3F
 LOGO = ImageReader(str(ROOT / 'public/nempo-feed/assets/ggs-beauty-logo.png'))
 ROWS = 15
 ROW_H = 22.5
-COLS = [('No.', 28), ('Nama Karyawan', 118), ('Layanan', 123), ('Harga (Rp)', 80), ('Persen', 48), ('Dapatnya (Rp)', 90)]
+COLS = [('No.', 28), ('Layanan', 221), ('Harga (Rp)', 90), ('Persen', 54), ('Dapatnya (Rp)', 94)]
 assert sum(w for _, w in COLS) == CW - .28 or abs(sum(w for _, w in COLS) - CW) < 1, (sum(w for _, w in COLS), CW)
 
 c = canvas.Canvas(sys.argv[1], pagesize=A4)
@@ -60,9 +60,9 @@ def info(x, yy, label, w):
     c.drawString(x + lw + 4, yy, ':')
     c.setStrokeColor(LINE); c.setLineWidth(.7); c.line(x + lw + 12, yy - 3, x + w, yy - 3)
 half = CW / 2 - 12
-info(M, y, 'Tanggal / Periode', half); info(M + CW / 2 + 12, y, 'Cabang', half)
+info(M, y, 'Nama Karyawan', half); info(M + CW / 2 + 12, y, 'Jabatan', half)
 y -= 24
-info(M, y, 'Dicatat oleh', half); info(M + CW / 2 + 12, y, 'Jabatan', half)
+info(M, y, 'Tanggal / Periode', half); info(M + CW / 2 + 12, y, 'Cabang', half)
 y -= 22
 
 # table
@@ -80,12 +80,12 @@ for r in range(ROWS):
         c.setFillColor(PALE); c.rect(M, y - ROW_H, CW, ROW_H, fill=1, stroke=0)
     c.setFillColor(MUTED); c.setFont('Body', 8.5); c.drawCentredString(M + COLS[0][1] / 2, y - ROW_H / 2 - 3, str(r + 1))
     # faint "%" hint at the right of the percent cell
-    px = M + sum(w for _, w in COLS[:5])
+    px = M + sum(w for _, w in COLS[:4])
     c.setFillColor(HexColor('#B9AEB6')); c.drawRightString(px - 6, y - ROW_H / 2 - 3, '%')
     y -= ROW_H
 # total row
 TOT_H = 26
-lx = M + sum(w for _, w in COLS[:3])
+lx = M + sum(w for _, w in COLS[:2])
 c.setFillColor(PALE); c.rect(M, y - TOT_H, CW, TOT_H, fill=1, stroke=0)
 c.setFillColor(DEEP); c.setFont('Bold', 10); c.drawRightString(lx - 10, y - 17, 'TOTAL')
 bottom = y - TOT_H
@@ -97,7 +97,7 @@ for r in range(ROWS + 1):
 x = M
 for i, (_, w) in enumerate(COLS[:-1]):
     x += w
-    c.line(x, top - HEAD_H, x, bottom if i >= 2 else y)
+    c.line(x, top - HEAD_H, x, bottom if i >= 1 else y)
 c.setStrokeColor(PINK); c.setLineWidth(.9)
 c.line(M, bottom, W - M, bottom); c.line(M, top - HEAD_H, M, bottom); c.line(W - M, top - HEAD_H, W - M, bottom)
 c.line(M, y, W - M, y)
