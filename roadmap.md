@@ -13,3 +13,5 @@
 
 - [x] Add a matching men’s stamp card with the free-haircut reward.
 - [x] Use separate men’s WhatsApp and Instagram contacts; verify preview and exports.
+
+- [x] Add gold highlights to the revised male silhouette, matching the women’s artwork.

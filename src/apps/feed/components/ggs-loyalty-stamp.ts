@@ -1,5 +1,5 @@
 import hairSilhouette from '@/assets/ggs-beauty-woman-hair-silhouette.png?inline';
-import menHairSilhouette from '@/assets/ggs-men-hair-silhouette.svg?inline';
+import menHairSilhouette from '@/assets/ggs-men-hair-profile-gold.png?inline';
 
 export type StampInkId = 'magenta' | 'navy' | 'black';
 
