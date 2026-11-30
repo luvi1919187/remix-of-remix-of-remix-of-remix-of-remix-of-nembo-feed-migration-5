@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MouGgsRouteImport } from './routes/mou-ggs'
 import { Route as NempoFeedIndexRouteImport } from './routes/nempo-feed.index'
 import { Route as NempoFeedSplatRouteImport } from './routes/nempo-feed.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MouGgsRoute = MouGgsRouteImport.update({
+  id: '/mou-ggs',
+  path: '/mou-ggs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NempoFeedIndexRoute = NempoFeedIndexRouteImport.update({
@@ -31,30 +37,34 @@ const NempoFeedSplatRoute = NempoFeedSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/mou-ggs': typeof MouGgsRoute
   '/nempo-feed/$': typeof NempoFeedSplatRoute
   '/nempo-feed/': typeof NempoFeedIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/mou-ggs': typeof MouGgsRoute
   '/nempo-feed/$': typeof NempoFeedSplatRoute
   '/nempo-feed': typeof NempoFeedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/mou-ggs': typeof MouGgsRoute
   '/nempo-feed/$': typeof NempoFeedSplatRoute
   '/nempo-feed/': typeof NempoFeedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/nempo-feed/$' | '/nempo-feed/'
+  fullPaths: '/' | '/mou-ggs' | '/nempo-feed/$' | '/nempo-feed/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/nempo-feed/$' | '/nempo-feed'
-  id: '__root__' | '/' | '/nempo-feed/$' | '/nempo-feed/'
+  to: '/' | '/mou-ggs' | '/nempo-feed/$' | '/nempo-feed'
+  id: '__root__' | '/' | '/mou-ggs' | '/nempo-feed/$' | '/nempo-feed/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MouGgsRoute: typeof MouGgsRoute
   NempoFeedSplatRoute: typeof NempoFeedSplatRoute
   NempoFeedIndexRoute: typeof NempoFeedIndexRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mou-ggs': {
+      id: '/mou-ggs'
+      path: '/mou-ggs'
+      fullPath: '/mou-ggs'
+      preLoaderRoute: typeof MouGgsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nempo-feed/': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MouGgsRoute: MouGgsRoute,
   NempoFeedSplatRoute: NempoFeedSplatRoute,
   NempoFeedIndexRoute: NempoFeedIndexRoute,
 }
