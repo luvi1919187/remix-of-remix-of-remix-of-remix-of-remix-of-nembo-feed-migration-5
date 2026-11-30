@@ -3052,3 +3052,18 @@ html, body, #root {
 }
 .nbb-tab { color: #fff; flex-shrink: 0; }
 .nbb-tab[aria-selected="true"] { background: var(--nbb-magenta); }
+
+/* GGS 10-stamp round loyalty stamp designer (diameter 4.5 cm / 45 mm). */
+.ggst-root {
+  --ggst-surface: oklch(0.985 0.008 350);
+  --ggst-paper: oklch(0.995 0.004 85);
+  --ggst-ink-magenta: #b81559;
+  --ggst-ink-navy: #0f2942;
+  --ggst-ink-black: #111111;
+  --ggst-text: oklch(0.24 0.04 350);
+  --ggst-muted: oklch(0.48 0.03 350);
+  --ggst-border: oklch(0.88 0.03 350);
+  --ggst-accent: oklch(0.51 0.2 355);
+  --ggst-accent-fg: oklch(0.99 0.004 350);
+  --ggst-shadow: 0 20px 54px color-mix(in oklch, var(--ggst-text) 14%, transparent);
+}

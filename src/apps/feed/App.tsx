@@ -272,6 +272,7 @@ import ggsBekamPromoBrandedPng from '@/assets/ggs/ggs-feed-46-bekam-promo.png.as
 import ggsBekamPromoStripPng from '@/assets/ggs/ggs-feed-46-bekam-promo-strip-noframe.png.asset.json';
 import ggsBekamPromoStripBrandedPng from '@/assets/ggs/ggs-feed-46-bekam-promo-strip.png.asset.json';
 import { GgsServicesSlide, GGS_SERVICES_SLIDES } from './components/GgsServicesSlide';
+import { GgsLoyaltyStamp } from './components/GgsLoyaltyStamp';
 import { GgsRatusPromoSlide } from './components/GgsRatusPromoSlide';
 import { KalaMudaRecruitSlide } from './components/KalaMudaRecruitSlide';
 import { KalaMudaActivitiesSlide } from './components/KalaMudaActivitiesSlide';
@@ -3285,6 +3286,7 @@ function App() {
     | 'bumper-lineup'
     | 'bumper-djmc'
     | 'family-banner'
+    | 'loyalty-stamp'
   >('nempo');
   const [activeSlide, setActiveSlide] = useState<FeedSlide>(32);
   const [activeClientSlide, setActiveClientSlide] = useState<ClientSlide>(3);
@@ -3340,6 +3342,7 @@ function App() {
   const isGarutBeans = activeFeed === 'garut-beans';
   const isNempoStory = activeFeed === 'nempo-story';
   const isFamilyBanner = activeFeed === 'family-banner';
+  const isLoyaltyStamp = activeFeed === 'loyalty-stamp';
   const isGgsGrandOpeningSlide =
     activeFeed === 'client' && activeClientSlide === 3;
   const isGgsRatusVideoSlide =
@@ -3624,7 +3627,7 @@ function App() {
   };
 
   const visibleSlides =
-    isPhotobooth || isMemberCard || isCalendar || isGgsMen || isGarutBeans || isNempoStory
+    isPhotobooth || isMemberCard || isCalendar || isGgsMen || isGarutBeans || isNempoStory || isLoyaltyStamp
       ? []
       : isGgsFeed
       ? isGgsStory
@@ -3832,6 +3835,19 @@ function App() {
           <button
             type="button"
             role="tab"
+            aria-selected={isLoyaltyStamp}
+            onClick={() => setActiveFeed('loyalty-stamp')}
+            className={`shrink-0 rounded-full px-4 py-2 text-[11px] font-black transition-colors ${
+              isLoyaltyStamp
+                ? 'bg-[#ffdd00] text-[#062f4d]'
+                : 'text-white/75 hover:text-white'
+            }`}
+          >
+            Stempel 10×
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={activeFeed === 'qcard'}
             onClick={() => setActiveFeed('qcard')}
             className={`shrink-0 rounded-full px-4 py-2 text-[11px] font-black transition-colors ${
@@ -4007,7 +4023,7 @@ function App() {
           </div>
         )}
         {isGgsMen && ggsMenSlide === 1 && <div className="mb-3"><Button asChild><a href={ggsMenVideo.url} download="GGS-Cowok-Pilihan-Rambut.mp4"><Download className="h-4 w-4" aria-hidden="true" />Download video · MP4 1440×1920</a></Button></div>}
-        {!isGgsMen && !isCoupon && !isQCard && !isSpreadsheet && !isRundown && !isBumper && !isNempoStory && !isNempoBumper && !isFamilyBanner && (
+        {!isGgsMen && !isCoupon && !isQCard && !isSpreadsheet && !isRundown && !isBumper && !isNempoStory && !isNempoBumper && !isFamilyBanner && !isLoyaltyStamp && (
           <div className="mb-3 flex flex-col items-center gap-2">
             {activeFeed === 'client' && activeClientSlide === 12 ? (
               <Button asChild>
@@ -4863,6 +4879,8 @@ function App() {
           <GgsQCardCover />
         ) : isMemberCard ? (
           <GgsMemberCardDesigner exportRef={exportRef} />
+        ) : isLoyaltyStamp ? (
+          <GgsLoyaltyStamp />
         ) : isPhotobooth ? (
           <GgsBeautyPhotobooth exportRef={exportRef} />
         ) : isCalendar ? (
@@ -4978,7 +4996,7 @@ function App() {
             ))}
           </div>
         )}
-        {!isGgsMen && !isGarutBeans && !isNempoStory && !isSpreadsheet && !isRundown && !isBumper && !isNempoBumper && !isCoupon && !isQCard && !isPhotobooth && !isMemberCard && !isCalendar && !isFamilyBanner && <div
+        {!isGgsMen && !isGarutBeans && !isNempoStory && !isSpreadsheet && !isRundown && !isBumper && !isNempoBumper && !isCoupon && !isQCard && !isPhotobooth && !isMemberCard && !isCalendar && !isFamilyBanner && !isLoyaltyStamp && <div
           className="mt-4 flex max-w-[94vw] items-center gap-1 overflow-x-auto rounded-full bg-[#062f4d] p-1 shadow-[0_8px_20px_rgba(0,40,78,0.2)] max-[640px]:mb-4 max-[640px]:gap-0.5 max-[640px]:p-0.5"
           aria-label={
             isGgsStory
