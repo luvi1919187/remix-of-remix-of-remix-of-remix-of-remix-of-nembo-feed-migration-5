@@ -15,3 +15,4 @@
 - [x] Use separate men’s WhatsApp and Instagram contacts; verify preview and exports.
 
 - [x] Add gold highlights to the revised male silhouette, matching the women’s artwork.
+- [ ] Samakan merek GGS di kartu cewek dan cowok; kontak tetap beda.
