@@ -31,3 +31,10 @@
 - [x] Lembar pembagian hasil: Nama Karyawan dipindah ke atas tabel.
 - [x] Buat halaman /kasbon-ggs: formulir kasbon (peminjaman uang) karyawan A4 dengan unduh PDF.
 - [x] Ubah kasbon jadi lembar daftar: satu lembar untuk banyak nama karyawan dan tanggal.
+
+- [x] Tambah halaman /buku-tamu-ggs: buku tamu pelanggan (nama, layanan, WA, izin video) dengan unduh PDF A4.
+- [x] Buku tamu: hapus kolom Tanggal di tabel, izin video jadi tiga pilihan (dengan wajah / tanpa wajah / tidak).
+- [x] Tambah halaman /sop-ggs: SOP Visi, Misi, Budaya Kerja 5 halaman A4 dengan unduh PDF.
+- [x] Tambah halaman /izin-ggs: daftar izin tidak masuk karyawan dengan unduh PDF A4.
+- [x] Samakan semua PDF unduhan dengan pratinjau dan pastikan penuh A4 (21 x 29,7 cm).
+- [x] Tambah halaman /pemasukan-ggs: daftar pemasukan harian dengan unduh PDF A4; pratinjau, hasil cetak, dan unduhan sudah diperiksa.
